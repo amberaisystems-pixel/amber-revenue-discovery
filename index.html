@@ -16,12 +16,43 @@
 .progressWrap{display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:.84rem;font-weight:730;color:var(--muted)} progress{width:100%;height:6px;appearance:none;margin:13px 0 11px;border:0;border-radius:8px;overflow:hidden;background:var(--raised)} progress::-webkit-progress-bar{background:var(--raised)} progress::-webkit-progress-value{background:var(--gold);transition:width .35s ease} progress::-moz-progress-bar{background:var(--gold)} .step{padding-top:5px} .step.enter{animation:enter .28s ease both}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:13px 14px}.full{grid-column:1/-1} label.field{display:block;font-size:.91rem;font-weight:670} label.field span{display:block;margin-bottom:6px} input:not([type=checkbox]),select,textarea{display:block;width:100%;min-width:0;padding:.62rem .72rem;background:#0e1620;border:1px solid var(--line);border-radius:8px;color:var(--text);font:inherit;font-weight:400;line-height:1.35} input::placeholder,textarea::placeholder{color:#93a7b8} textarea{min-height:76px;resize:vertical} .minor{font-size:.81rem;color:var(--muted);font-weight:450} .desc{margin-bottom:15px} fieldset{border:0;padding:0;margin:0 0 12px;min-width:0} legend{font-weight:720;font-size:.93rem;margin-bottom:7px} .picks{display:flex;flex-wrap:wrap;gap:7px} .pill{display:flex;align-items:center;gap:6px;padding:6px 9px;background:#111923;border:1px solid var(--line);border-radius:8px;font-size:.88rem;cursor:pointer} .pill:has(input:checked){border-color:var(--gold);background:#302820;color:#ffe6c0} input[type=checkbox]{accent-color:var(--gold);width:16px;height:16px;margin:0;flex:none} .nav,.actions{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.nav{margin-top:16px;border-top:1px solid var(--line);padding-top:13px;justify-content:space-between} button,.button{border:1px solid var(--line);background:var(--raised);color:var(--text);border-radius:8px;padding:9px 12px;font:inherit;font-size:.88rem;font-weight:760;cursor:pointer;text-decoration:none;display:inline-block} button:hover:not(:disabled),.button:hover{border-color:var(--gold)} .primary{color:#261808;background:var(--gold);border-color:var(--gold)} button:disabled{opacity:.45;cursor:default} .status{min-height:1.45em;font-size:.85rem;color:var(--mint);margin:8px 0 0} .draft{margin-top:11px;display:flex;align-items:center;gap:7px;font-size:.8rem;color:var(--muted)} .summaryText{min-height:210px;font-family:ui-monospace,monospace!important;font-size:.86rem!important} .skip{position:absolute;left:8px;top:8px;transform:translateY(-150%);z-index:2;background:var(--bg);padding:8px}.skip:focus{transform:none} footer{border-top:1px solid var(--line);padding:17px 0;color:var(--muted);font-size:.85rem}.footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:7px}
 @keyframes enter{from{opacity:.45;transform:translateY(8px)}to{opacity:1;transform:none}} @keyframes bar{from{transform:scaleX(.2)}to{transform:scaleX(1)}} @media(max-width:790px){.hero{grid-template-columns:1fr;padding-top:36px;gap:15px}.layout{grid-template-columns:1fr}.map{position:static}} @media(max-width:515px){.shell{width:calc(100% - 26px)}.panel{padding:15px}.grid{grid-template-columns:1fr}.flow button{padding:9px 4px}.flow button span{font-size:.59rem}.flow button strong{font-size:.71rem}.tag{font-size:.64rem}.brand{font-size:.72rem}.flowExplainer{min-height:76px}}
+
+.client-logo{display:block;width:auto;height:48px;max-width:min(43vw,215px);object-fit:contain;object-position:right}
+.results-layout{grid-template-columns:minmax(0,1fr)}
+.results-layout .map{display:none}
+.diagram-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:start;margin-top:16px}
+.diagram-card{min-width:0;padding:18px;border:1px solid var(--line);background:#101923;border-radius:13px}
+.diagram-card h3{font-size:1.2rem;margin-bottom:10px}
+.diagram-card p{font-size:.9rem;color:var(--muted)}
+.funnel{margin:0;padding:0;list-style:none}
+.funnel li{position:relative;margin:0 0 24px;padding:12px 15px;background:#192736;border:1px solid #3c5062;border-radius:9px;overflow-wrap:anywhere}
+.funnel li:last-child{margin-bottom:0}
+.funnel strong,.funnel span{display:block}
+.funnel span{margin-top:3px;color:var(--muted);font-size:.87rem}
+.funnel li:not(:last-child)::after{content:"↓";position:absolute;left:calc(50% - 7px);top:100%;color:var(--gold);line-height:23px;font-weight:800}
+.funnel.is-animated li{animation:flow-in .5s ease-out both;animation-delay:calc(var(--i) * 130ms)}
+.funnel.is-animated li:not(:last-child)::after{animation:flow-arrow .48s ease-out both;animation-delay:calc((var(--i) + 1) * 130ms)}
+.proposal .funnel li{border-color:#9a774c;background:#2b251f}
+.proposal .funnel li:last-child{border-color:#518b75;background:#192f29}
+.campaign{margin-top:16px;padding:18px;border:1px solid var(--line);background:#101923;border-radius:13px}
+.campaign .picks{margin:10px 0}
+.campaign .picks button[aria-pressed=true]{color:#261808;background:var(--gold);border-color:var(--gold)}
+.campaign-sample{margin-top:10px;padding:12px 14px;border-left:3px solid var(--gold);background:#1a2632;border-radius:0 8px 8px 0}
+.campaign-sample p{margin:4px 0 0;color:var(--muted)}
+.campaign-sample.enter{animation:enter .24s ease both}
+.result-actions{margin:14px 0}
+.response-details{margin-top:16px}
+.response-details textarea{margin-top:8px}
+@keyframes flow-in{from{opacity:.12;transform:translateY(-8px)}to{opacity:1;transform:none}}
+@keyframes flow-arrow{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
+@media(max-width:700px){.diagram-grid{grid-template-columns:1fr}.client-logo{height:38px}}
+
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
 <body>
 <a class="skip" href="#questionnaire">Skip to the questionnaire</a>
-<header><div class="shell top"><div class="brand"><span class="symbol" aria-hidden="true">A</span> AMBER AI SYSTEMS</div><span class="tag">Revenue discovery</span></div></header>
+<header><div class="shell top"><div class="brand"><span class="symbol" aria-hidden="true">A</span> AMBER AI SYSTEMS</div><img id="clientLogo" class="client-logo" alt="JJH Construction" hidden></div></header>
 <main class="shell">
 <section class="hero" aria-labelledby="hero-title">
 <div><span class="caps" id="prospectLabel">Business discovery questionnaire</span><h1 id="hero-title">How does work turn into <span class="accent">revenue?</span></h1><p class="intro">Your business revenue ecosystem is how people hear about you, get in touch, receive a quote or proposal, and become customers. Word of mouth already counts. This questionnaire helps us map what works today and decide what to improve.</p></div>
@@ -33,25 +64,25 @@
 <p class="flowExplainer" id="flowExplainer" aria-live="polite"></p>
 <div class="layout">
 <section class="panel" id="questionnaire" aria-label="Revenue ecosystem questionnaire">
-<div class="progressWrap"><span id="stepCount">Step 1 of 6</span><span>About 5–8 minutes</span></div>
-<progress id="progress" max="6" value="1" aria-label="Questionnaire progress"></progress>
+<div class="progressWrap"><span id="stepCount">Step 1 of 5</span><span>About 4–6 minutes</span></div>
+<progress id="progress" max="5" value="1" aria-label="Questionnaire progress"></progress>
 <noscript><p>Turn on JavaScript to use the questionnaire, or email your answers to james@amberaisystems.com.</p></noscript>
 <form id="form" novalidate autocomplete="off">
 <div id="steps"></div>
 <div class="nav"><button id="back" type="button" disabled>Back</button><button id="continue" class="primary" type="submit">Continue</button></div>
 <label class="draft"><input type="checkbox" id="remember"> Save this draft on this device only</label>
-<p class="status" id="status" role="status">Nothing is sent or published by this form.</p>
+<p class="status" id="status" role="status">You can review your answers and share your plan by email.</p>
 </form>
 </section>
 <aside class="panel map" aria-label="Current ecosystem preview">
 <span class="caps">Current-state preview</span><h2>See your ecosystem take shape</h2>
-<p class="note">Your answers populate this preview. AMBER will confirm and draw the complete map after you share them.</p>
+<p class="note">Your answers populate this preview. See the full diagram on the last step.</p>
 <div class="mapRow"><b>Demand sources</b><span id="mapSources">Add referrals or marketing channels.</span></div>
 <div class="mapRow"><b>Intake</b><span id="mapIntake">Tell us where inquiries land.</span></div>
 <div class="mapRow"><b>Reply + tracking</b><span id="mapTracking">Tell us how your team follows up.</span></div>
 <div class="mapRow"><b>Estimate to signed job</b><span id="mapClose">Tell us how you record outcomes.</span></div>
 <div class="mapRow"><b>Growth priority</b><span id="mapGoal">Tell us what you want to improve.</span></div>
-<div class="nextbox">Next, we map today’s process and propose improvements. No ad spend, account changes or outreach start from this form.</div>
+<div class="nextbox">The last step uses your answers to build an outreach and follow-up plan.</div>
 </aside>
 </div>
 </main>
@@ -66,29 +97,30 @@ const flow=[
  'You see what generates good-fit work, tighten follow-up and decide where to invest next.'
 ];
 const questions=[
- {title:'Tell us about your business',desc:'Start with the contact details and the work you want customers to find.',inputs:[
- ['company','Business name','text','',true],['contact','Your name','text','',true],['email','Business email','email','name@company.com',true],['phone','Business phone','tel','(555) 012-3456'],['website','Website address','text','https://example.com or none'],['services','Main services and territory','text','Services, cities or ZIP codes']]},
- {title:'How do customers find you?',desc:'Select the channels you use now. Referrals and offline marketing count just as much as digital.',inputs:[
- ['sources','Current lead sources','chips',['Word of mouth / referrals','Business or trade partners','Website / organic search','Google Business Profile / Maps','Google Ads','Facebook organic','Instagram organic','Meta paid ads','Email marketing','Directories / marketplaces','Events, signs or print','Direct outreach','Other / not sure']],
- ['topSource','What brings in your best work today?','text','Example: Repeat customers and architect referrals'],['otherMarketing','Other marketing or lead services','area','Providers, listings, newsletters, networking groups, sponsorships or other outreach']]},
- {title:'Which accounts and tools do you use?',desc:'Public links or account names are enough. If you don’t know, skip it. Please do not enter passwords, ad IDs or customer details.',inputs:[
- ['gbp','Google Business Profile link or listing name','text','Google Maps link or listing name'],['facebook','Facebook Business Page URL or handle','text','Facebook Page or handle'],['instagram','Instagram business URL or handle','text','@yourbusiness'],
- ['googleads','Google Ads status','select',['Running now','Used previously','Not using it','Not sure']],['metaads','Facebook and Instagram Ads status','select',['Running now','Used previously','Not using it','Not sure']],['seo','SEO or website support','text','In-house, provider name, or none'],['emailtools','Business email or email marketing tools','text','Examples: Microsoft 365, Mailchimp, none'],['tools','CRM, estimating, booking or phone tools','text','Examples: spreadsheet, Jobber, calendar']]},
- {title:'What happens after someone reaches out?',desc:'This is the part a channel list can’t tell us. We want to see where requests go, who owns them and what happens next.',inputs:[
+ {title:'Tell us about your business',desc:'Start with your business contact details and the work you want customers to find.',inputs:[
+ ['company','Business name','text','',true],['contact','Your name','text','',true],['email','Business email','email','name@company.com',true],['phone','Business phone','tel','(555) 012-3456'],['services','Main services','text','Example: custom homes, additions, remodels']]},
+ {title:'What marketing and tools do you use?',desc:'Check what you use today. Include referrals and offline marketing.',inputs:[
+ ['sources','Marketing and lead sources','chips',['Word of mouth / referrals','Business or trade partners','Website / organic search','Google Business Profile / Maps','Google Ads','Facebook organic','Instagram organic','Meta paid ads','Email marketing','Directories / marketplaces','Events, signs or print','Direct outreach','Repeat customers','Other / not sure']],
+ ['toolsUsed','Tools your team uses','chips',['CRM / lead tracking','Spreadsheet / manual list','Estimating software','Scheduling / calendar','Business phone system','Shared inbox','Email campaign software','Website forms','Other / not sure']] ]},
+ {title:'What happens after someone reaches out?',desc:'Tell us how requests reach the team, who responds and how you follow up.',inputs:[
  ['intake','Where do inquiries land?','chips',['Main phone','Office email','Website form','Social messages','Google or Meta lead forms','In person / partner introduction','Other / not sure']],
  ['leadOwner','Who answers or assigns new inquiries?','text','Role or team name'],['reply','Typical time to a first human reply','select',['Within an hour','Same business day','Next business day','Two or more days','Varies / not tracked']],
  ['tracking','Where do you track leads and follow-ups?','text','CRM, spreadsheet, inbox, memory or other'],['close','How do quotes become jobs, and how do you track wins?','area','Describe the steps and how you record estimates, signed jobs or losses'],['pain','What falls through the cracks?','text','Missed calls, open quotes, slow follow-up, unclear ownership']]},
- {title:'Which jobs do you want more of?',desc:'Help us target more of the work you want and avoid sending leads your team cannot serve.',inputs:[
- ['target','Ideal project types or customers','text','Example: commercial build-outs, property managers'],['territory','Where should we look for new work?','text','Preferred cities, territories or ZIP codes'],['capacity','How much new work can you take?','text','Example: three estimates per week or two jobs per month'],['minsize','Minimum job size or projects to avoid','text','Optional rough range or exclusions'],
+ {title:'Which jobs do you want more of?',desc:'Tell us what a good-fit job looks like and how much new work your team can handle.',inputs:[
+ ['target','Ideal project types or customers','text','Example: commercial build-outs, property managers'],
+ ['reach','Where should we look for new work?','select',['Any location if the project budget qualifies','Specific cities, ZIP codes or territories','Within our current service area','Still deciding']],
+ ['territory','Preferred areas or travel restrictions','text','Optional. Add cities, ZIP codes or service constraints.'],
+ ['capacity','How much new work can you take?','text','Example: three estimates per week or two jobs per month'],
+ ['minsize','Minimum project budget or work to avoid','text','Optional. Add a minimum budget, range or exclusions.'],
  ['goal','What should improve first?','chips',['More qualified inquiries','Faster callbacks','More estimates booked','Better quote follow-up','Better visibility into what works','More commercial or referral partners','Other / not sure']],
- ['outreach','Would you consider an AMBER Lead Gen pilot?','select',['Yes, show me a targeted daily outreach plan','Maybe, review prospects and messaging with me first','Not right now']],
- ['notes','Anything else to help us understand your goals?','area','Success in the next 90 days, rough marketing budget if comfortable, or other constraints']]},
- {title:'Review and share your answers',desc:'Your responses are not posted to GitHub. Copy or download the summary, then email it to James when you are ready.',inputs:[]}
+ ['notes','Anything else to help us understand your goals?','area','Example: goals for the next 90 days or constraints we should account for.']]},
+ {title:'Your revenue ecosystem',desc:'See how inquiries become jobs today. Then generate an AMBER plan from your channels, project goals and follow-up process.',inputs:[]}
 ];
 const D=document;const by=id=>D.getElementById(id);const el=(tag,props={})=>Object.assign(D.createElement(tag),props);const form=by('form'),steps=by('steps'),panels=[],fields=new Map();
 const recipient='james@amberaisystems.com';
 const pp=new URLSearchParams(location.search);
-const profile=pp.get('prospect')==='jjh'?{company:'JJH Construction',website:'https://www.jjhconstruction.com/',example:'A past JJH customer recommends the company to a neighbor planning an ADU. The neighbor calls. JJH checks the project fit, schedules a consultation, sends an estimate and follows up. If the job is won, JJH can trace it back to that referral.'}:null;
+const profile=pp.get('prospect')==='jjh'?{company:'JJH Construction',logo:'https://lirp.cdn-website.com/2d440e6d/dms3rep/multi/opt/logo.JJH.white-1920w.png',example:'A past JJH customer recommends the company to a neighbor planning an ADU. The neighbor calls. JJH checks the project fit, schedules a consultation, sends an estimate and follows up. If the job is won, JJH can trace it back to that referral.'}:null;
+const lastStep=questions.length-1;
 const storeKey='amber-revenue-discovery:v1:'+(profile?'jjh':'standard');
 let current=0;
 function button(text,id){return el('button',{type:'button',textContent:text,id});}
@@ -112,12 +144,39 @@ function field(q){
 questions.forEach((s,i)=>{
  const sec=el('section',{className:'step',hidden:i!==0});const h=el('h2',{textContent:s.title,tabIndex:-1});sec.setAttribute('aria-labelledby','step-title-'+i);h.id='step-title-'+i;
  sec.append(h,el('p',{className:'desc',textContent:s.desc}));
- if(i===5){
-  const l=el('label',{className:'field',htmlFor:'summaryText'});l.append(el('span',{textContent:'Response summary'}));const sum=el('textarea',{id:'summaryText',readOnly:true,className:'summaryText'});l.append(sum);sec.append(l);
-  const a=el('div',{className:'actions'});a.style.marginTop='12px';
-  a.append(button('Copy answers','copy'),button('Download answers','download'));
-  a.append(el('a',{id:'emailDraft',className:'button primary',textContent:'Open email draft'}));sec.append(a);
-  const n=el('p',{className:'minor',textContent:'Paste your copied answers or attach the downloaded file to the draft. Nothing is sent until you press Send in your email app. If you use webmail, start a new message to '+recipient+'.'});n.style.marginTop='9px';sec.append(n,button('Clear answers and draft','clear'));
+ if(i===lastStep){
+  const diagrams=el('div',{className:'diagram-grid'});
+  const currentCard=el('section',{className:'diagram-card'});
+  currentCard.append(el('h3',{textContent:'How you win work today'}),el('ol',{id:'currentDiagram',className:'funnel'}));
+  const proposal=el('section',{className:'diagram-card proposal',id:'proposedCard',hidden:true});
+  proposal.append(el('h3',{id:'proposedHeading',textContent:'Proposed AMBER AI funnel',tabIndex:-1}),el('ol',{id:'proposedDiagram',className:'funnel'}));
+  diagrams.append(currentCard,proposal);sec.append(diagrams);
+  const actions=el('div',{className:'actions result-actions'});
+  const generate=button('Generate my AMBER revenue plan','generate');
+  generate.className='primary';
+  generate.setAttribute('aria-controls','proposedCard campaign');
+  generate.setAttribute('aria-expanded','false');
+  actions.append(generate);sec.append(actions);
+  const campaign=el('section',{id:'campaign',className:'campaign',hidden:true});
+  const heading=el('h3',{id:'planHeading',textContent:'How targeted outreach would work',tabIndex:-1});
+  campaign.append(heading);
+  campaign.append(el('p',{textContent:'Reach eligible businesses and referral partners across the full target market. Combine direct introductions, trade and community partnerships, project showcases and personalized email.'}));
+  campaign.append(el('p',{textContent:'Email 1 offers a few options. Choose one below to preview how a verified click routes the lead and triggers a relevant second email.'}));
+  const choices=el('div',{className:'picks'});
+  choices.setAttribute('aria-label','Preview a first email selection');
+  campaign.append(choices,el('div',{id:'emailPreview',className:'campaign-sample',role:'status'}));
+  sec.append(campaign);
+  const response=el('details',{className:'response-details'});
+  response.append(el('summary',{textContent:'Review or share your answers'}));
+  const label=el('label',{className:'field',htmlFor:'summaryText'});
+  label.append(el('span',{textContent:'Response and plan summary'}));
+  const summary=el('textarea',{id:'summaryText',readOnly:true,className:'summaryText'});
+  label.append(summary);response.append(label);
+  const sharing=el('div',{className:'actions result-actions'});
+  sharing.append(button('Copy summary','copy'),button('Download summary','download'));
+  sharing.append(el('a',{id:'emailDraft',className:'button',textContent:'Open email draft'}));
+  response.append(sharing,el('p',{className:'minor',textContent:'Paste your summary into the draft or attach the downloaded file. Send it to '+recipient+' when you are ready.'}),button('Clear answers and draft','clear'));
+  sec.append(response);
  }else{
   const g=el('div',{className:'grid'});s.inputs.forEach(q=>g.append(field(q)));sec.append(g);
  }
@@ -127,7 +186,8 @@ if(profile){
  by('prospectLabel').textContent='Prepared for '+profile.company;
  by('example').textContent=profile.example;
  by('company').value=profile.company;
- by('website').value=profile.website;
+ by('clientLogo').src=profile.logo;
+ by('clientLogo').hidden=false;
 }
 const val=key=>{const f=fields.get(key);return f.kind==='chips'?f.controls.filter(c=>c.checked).map(c=>c.value):f.controls[0].value.trim();};
 const state=()=>Object.fromEntries([...fields.keys()].map(k=>[k,val(k)]));
@@ -140,6 +200,7 @@ function load(){
    else if(f.kind!=='chips'&&typeof data[k]==='string')f.controls[0].value=data[k].slice(0,f.controls[0].maxLength>0?f.controls[0].maxLength:240);
   });
   by('remember').checked=true;
+  save();
  }catch{}
 }
 function save(){
@@ -148,29 +209,125 @@ function save(){
 }
 function announce(s){by('status').textContent=s;}
 function map(){
- by('mapSources').textContent=[...(val('sources')),val('topSource')&&'Best source: '+val('topSource')].filter(Boolean).join(' · ')||'Add referrals or marketing channels.';
+ by('mapSources').textContent=val('sources').join(' · ')||'Add referrals or marketing channels.';
  by('mapIntake').textContent=val('intake').join(' · ')||'Tell us where inquiries land.';
  by('mapTracking').textContent=[val('leadOwner'),val('reply'),val('tracking')].filter(Boolean).join(' · ')||'Tell us how your team follows up.';
  by('mapClose').textContent=val('close')||'Tell us how you record outcomes.';
  by('mapGoal').textContent=[...val('goal'),val('target')].filter(Boolean).join(' · ')||'Tell us what you want to improve.';
 }
+const emailChoices=[
+ {label:'Plan a project',route:'New project inquiry',subject:'Let’s talk through your project',body:'Ask for the project type, location, budget range and target date. Offer a consultation once the team confirms fit.'},
+ {label:'See relevant work',route:'Portfolio follow-up',subject:'Examples for the work you have in mind',body:'Share related project examples and invite the prospect to describe what they are planning.'},
+ {label:'Make a referral or partner',route:'Referral or partner inquiry',subject:'Let’s connect on a referral or partnership',body:'Ask what work or introductions the partner sees and offer a short call to discuss how to work together.'}
+];
+let generatedPlan=false;
+let selectedEmail=0;
+function currentStages(){
+ return [
+  ['People find you',val('sources').join(' · ')||'Lead sources to confirm'],
+  ['Inquiries arrive',val('intake').join(' · ')||'Intake channels to confirm'],
+  ['Your team responds', [val('leadOwner'),val('reply')].filter(Boolean).join(' · ')||'Owner and response time to confirm'],
+  ['Follow-up and tracking',[val('tracking'),...val('toolsUsed')].filter(Boolean).join(' · ')||'Tracking process to confirm'],
+  ['Quotes and jobs',val('close')||'Quote, award and sales tracking process to confirm']
+ ];
+}
+function projectCriteria(){
+ return [
+  val('target')||val('services')||'Project types and buyers to confirm',
+  val('reach')||'Service area to confirm',
+  val('territory'),val('minsize')&&'Budget and fit: '+val('minsize')
+ ].filter(Boolean).join(' · ');
+}
+function proposedStages(){
+ const channels=[...val('sources'),...val('intake')].filter(choice=>choice!=='Other / not sure');
+ const channelList=[...new Set(channels)];
+ const priorities=[...val('goal'),val('capacity')&&'Capacity: '+val('capacity')].filter(Boolean);
+ return [
+  ['Current marketing and intake',channelList.join(' · ')||'Confirm the channels to connect'],
+  ['New outreach and referral sources','AMBER Lead Generation checks project and budget fit, then builds eligible lists for email, local partnerships and direct introductions. '+projectCriteria()],
+  ['One lead funnel','Route inquiries, calls, forms, referrals and outreach replies to one queue. Match duplicates and keep each lead’s source and email selection.'],
+  ['Qualification and next action','Check scope, budget, location and timing. Assign high-fit leads for human follow-up. '+(priorities.join(' · ')||'Confirm the team’s weekly follow-up capacity.')],
+  ['Consultation, quote and signed work','Track consultations, estimates and wins by source. Use the results to increase outreach where qualified leads turn into jobs.']
+ ];
+}
+function renderDiagram(id,stages){
+ const container=by(id);
+ container.replaceChildren();
+ stages.forEach(([title,description],i)=>{
+  const item=el('li');
+  item.style.setProperty('--i',i);
+  item.append(el('strong',{textContent:title}),el('span',{textContent:description}));
+  container.append(item);
+ });
+ container.classList.remove('is-animated');
+ requestAnimationFrame(()=>container.classList.add('is-animated'));
+}
+function renderEmailPreview(index){
+ selectedEmail=index;
+ const choice=emailChoices[index];
+ const preview=by('emailPreview');
+ preview.replaceChildren(
+  el('strong',{textContent:'Email 2 — '+choice.subject}),
+  el('p',{textContent:choice.body}),
+  el('p',{textContent:'Routes to '+choice.route+'. The follow-up runs once per lead and selection. Replies, opt-outs and delivery failures stop automated sending.'})
+ );
+ preview.classList.remove('enter');
+ requestAnimationFrame(()=>preview.classList.add('enter'));
+ const choiceButtons=by('campaign').querySelectorAll('[data-email-choice]');
+ choiceButtons.forEach((b,i)=>b.setAttribute('aria-pressed',String(i===index)));
+ if(generatedPlan)by('summaryText').value=exportText();
+}
+const emailButtons=by('campaign').querySelector('.picks');
+emailChoices.forEach((choice,i)=>{
+ const option=button(choice.label,'email-choice-'+i);
+ option.dataset.emailChoice=String(i);
+ option.setAttribute('aria-pressed','false');
+ option.addEventListener('click',()=>renderEmailPreview(i));
+ emailButtons.append(option);
+});
+by('generate').addEventListener('click',()=>{
+ generatedPlan=true;
+ by('proposedCard').hidden=false;
+ by('campaign').hidden=false;
+ by('generate').textContent='Refresh my AMBER plan';
+ by('generate').setAttribute('aria-expanded','true');
+ renderDiagram('proposedDiagram',proposedStages());
+ renderEmailPreview(selectedEmail);
+ by('proposedHeading').focus({preventScroll:true});
+ by('proposedCard').scrollIntoView({block:'nearest'});
+ announce('Your AMBER plan is ready.');
+});
 function exportText(){
  const s=['AMBER AI SYSTEMS | REVENUE DISCOVERY', 'Prospect: '+(val('company')||'Not provided'),''];
- questions.slice(0,5).forEach((step,i)=>{
+ questions.slice(0,lastStep).forEach((step,i)=>{
   s.push((i+1)+'. '+step.title);
   step.inputs.forEach(([k])=>{
    const v=val(k),value=Array.isArray(v)?v.join(', '):v;
    s.push(fields.get(k).label+': '+(value||'Not provided'));
   });s.push('');
  });
+ s.push('CURRENT REVENUE ECOSYSTEM');
+ currentStages().forEach(([label,detail])=>s.push('- '+label+': '+detail));
+ if(generatedPlan){
+  s.push('','PROPOSED AMBER AI REVENUE ECOSYSTEM');
+  proposedStages().forEach(([label,detail])=>s.push('- '+label+': '+detail));
+  s.push('','FIRST EMAIL AND FOLLOW-UP');
+  emailChoices.forEach(choice=>s.push('- '+choice.label+' → '+choice.route+' → '+choice.subject));
+  s.push('One follow-up per eligible lead and selection. Stop automation on replies, opt-outs or delivery failures.');
+ }
  return s.join('\n');
 }
 function show(n,focus=true){
  current=n;
  panels.forEach((p,i)=>{p.hidden=i!==n;p.classList.toggle('enter',i===n);});
  by('progress').value=n+1;by('stepCount').textContent='Step '+(n+1)+' of '+panels.length;
- by('back').disabled=n===0;by('continue').hidden=n===5;by('continue').textContent=n===4?'Review answers':'Continue';
- if(n===5){
+ by('back').disabled=n===0;
+ by('continue').hidden=n===lastStep;
+ by('continue').textContent=n===lastStep-1?'See my current ecosystem':'Continue';
+ by('questionnaire').parentElement.classList.toggle('results-layout',n===lastStep);
+ if(n===lastStep){
+  renderDiagram('currentDiagram',currentStages());
+  if(generatedPlan)renderDiagram('proposedDiagram',proposedStages());
   by('summaryText').value=exportText();
   by('emailDraft').href='mailto:'+recipient+'?subject='+encodeURIComponent('Revenue discovery questionnaire')+'&body='+encodeURIComponent('Hi James,\n\nHere are my revenue discovery answers.\n\n[Paste the copied answers here or attach the downloaded file.]\n');
  }
@@ -185,7 +342,7 @@ form.addEventListener('input',e=>{if(e.target.id==='remember'||e.target.id==='su
 by('remember').addEventListener('change',()=>{if(save())announce(by('remember').checked?'Draft saved on this device only.':'Saved draft removed. Your current answers remain on this page.');else{by('remember').checked=false;announce('This browser does not allow draft storage. You can still download your answers.');}});
 form.addEventListener('submit',e=>{
  e.preventDefault();
- if(current===5)return;
+ if(current===lastStep)return;
  const invalid=[...panels[current].querySelectorAll('input,select,textarea')].find(x=>!x.checkValidity());
  if(invalid){invalid.reportValidity();return;}
  show(current+1);
@@ -204,7 +361,13 @@ by('clear').addEventListener('click',()=>{
  form.reset();fields.forEach(f=>f.controls.forEach(c=>{if(c.type==='checkbox')c.checked=false;else c.value='';}));
  by('remember').checked=false;
  const removed=save();
- if(profile){by('company').value=profile.company;by('website').value=profile.website;}
+ if(profile)by('company').value=profile.company;
+ generatedPlan=false;
+ selectedEmail=0;
+ by('proposedCard').hidden=true;
+ by('campaign').hidden=true;
+ by('generate').textContent='Generate my AMBER revenue plan';
+ by('generate').setAttribute('aria-expanded','false');
  map();show(0);announce(removed?'Answers cleared.':'Answers cleared on this page. Your browser did not let us remove a saved draft.');
 });
 load();map();show(0,false);
