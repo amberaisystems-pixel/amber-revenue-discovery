@@ -47,6 +47,60 @@
 @keyframes flow-arrow{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
 @media(max-width:700px){.diagram-grid{grid-template-columns:1fr}.client-logo{height:38px}}
 
+
+@property --edge-angle{syntax:'<angle>';initial-value:0deg;inherits:false}
+.animated-border{
+ border:1px solid transparent;
+ background:linear-gradient(var(--edge-fill,#151e29),var(--edge-fill,#151e29)) padding-box,
+  conic-gradient(from var(--edge-angle),#394958 0%,#394958 58%,#4fbcd5 72%,#fff0c1 85%,#db9256 91%,#394958 100%) border-box;
+ animation:edge-travel 9s linear infinite;
+}
+@keyframes edge-travel{to{--edge-angle:360deg}}
+.hero{padding-bottom:24px}
+.hero-visual{position:relative;overflow:hidden;border-radius:17px;padding:20px;--edge-fill:#15222c}
+.hero-visual::before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 92% 0%,#41b8ca26,transparent 63%)}
+.hero-visual h2{position:relative;font-size:1.48rem;margin-top:4px}
+.hero-visual p{position:relative;font-size:.93rem;color:var(--muted);margin-bottom:12px}
+.hero-visual details{position:relative;margin-top:16px;background:#101b24}
+.hero-visual .example{margin-bottom:8px}
+.service-ribbon{display:flex;flex-wrap:wrap;gap:7px;position:relative}
+.service-badge{display:inline-flex;align-items:center;gap:7px;border:1px solid #405366;background:#121d28;border-radius:8px;padding:5px 9px;color:#f0f5f8;font-size:.8rem;font-weight:700;white-space:normal}
+.service-icon{width:23px;height:23px;flex:0 0 23px;display:inline-grid;place-items:center;border-radius:6px;background:#dfeaf3}
+.service-icon img{width:15px;height:15px;display:block;object-fit:contain}
+.service-icon.fallback{background:#2b4152;font-size:.67rem;color:#d8ecf2;font-weight:800;letter-spacing:.02em}
+.pill .service-icon{height:20px;width:20px;flex-basis:20px}
+.pill .service-icon img{width:13px;height:13px}
+.diagram-card.animated-border{--edge-fill:#111a24}
+.proposal.animated-border{--edge-fill:#17232a}
+.diagram-card .service-ribbon{padding:0 0 12px}
+.score-module{border-radius:14px;--edge-fill:#121f2a;margin:18px 0 0;padding:19px}
+.score-module h3{font-size:1.23rem;margin-bottom:6px}
+.module-copy{color:var(--muted);font-size:.91rem;margin-bottom:13px}
+.score-grid{display:grid;grid-template-columns:1.2fr 1fr;gap:15px;margin-top:13px;align-items:stretch}
+.score-sheet,.route-sheet{min-width:0;background:#0e1822;border:1px solid #314658;border-radius:10px;padding:15px}
+.factor-list{margin:9px 0 0}
+.factor-row{display:grid;grid-template-columns:1fr auto;gap:8px;border-top:1px solid #2a3947;padding:7px 0;font-size:.88rem}
+.factor-row dd{margin:0;font-variant-numeric:tabular-nums;color:var(--gold);font-weight:750}
+.score-headline{display:flex;align-items:baseline;flex-wrap:wrap;gap:8px;margin-bottom:8px}
+.score-number{font-size:2.1rem;line-height:1.05;letter-spacing:-.05em;font-weight:850;color:var(--gold)}
+.score-bucket{font-size:.82rem;font-weight:750;color:var(--mint)}
+.score-meter{height:8px;margin:2px 0 10px;background:#213341}
+.score-meter::-webkit-progress-bar{background:#213341}
+.score-meter::-webkit-progress-value{background:linear-gradient(90deg,#4bc3cf,#b6f3d3,#ffd095)}
+.score-meter::-moz-progress-bar{background:#80d9b3}
+.route-sheet strong{font-size:.96rem}
+.route-list{display:grid;gap:7px;margin-top:9px}
+.route-row{display:grid;grid-template-columns:92px 1fr;gap:8px;font-size:.83rem}
+.route-row b{color:#88dcec}
+.route-row span{color:var(--text);overflow-wrap:anywhere}
+.lane-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:13px 0 15px}
+.lane{background:#13212b;border:1px solid #395064;border-radius:10px;padding:13px}
+.lane h4{display:flex;align-items:center;gap:8px;margin:0 0 7px;font-size:1rem}
+.lane ol{margin:0;padding-left:20px;font-size:.87rem;color:var(--muted)}
+.lane li+li{margin-top:4px}
+.campaign.animated-border{--edge-fill:#101923}
+@media(max-width:700px){.score-grid,.lane-grid{grid-template-columns:1fr}}
+
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
@@ -55,15 +109,15 @@
 <header><div class="shell top"><div class="brand"><span class="symbol" aria-hidden="true">A</span> AMBER AI SYSTEMS</div><img id="clientLogo" class="client-logo" alt="JJH Construction" hidden></div></header>
 <main class="shell">
 <section class="hero" aria-labelledby="hero-title">
-<div><span class="caps" id="prospectLabel">Business discovery questionnaire</span><h1 id="hero-title">How does work turn into <span class="accent">revenue?</span></h1><p class="intro">Your business revenue ecosystem is how people hear about you, get in touch, receive a quote or proposal, and become customers. Word of mouth already counts. This questionnaire helps us map what works today and decide what to improve.</p></div>
-<details open><summary>See a real-world example</summary><p class="example" id="example">A past customer recommends your business. The new prospect calls. Your team replies, qualifies the request, sends an estimate and follows up. If the work is won, you can see that it came from a referral.</p><p>AMBER can help capture the source, assign a callback, remind the team about an open estimate and research additional business prospects for approved outreach.</p></details>
+<div><span class="caps" id="prospectLabel">Business discovery questionnaire</span><h1 id="hero-title">Turn more inquiries into <span class="accent">signed work.</span></h1><p class="intro">See which channels bring inquiries, how AMBER would score them, and who follows up. Start with the marketing you already use and build a plan for adding qualified opportunities.</p></div>
+<div class="hero-visual animated-border"><h2>One funnel for every channel</h2><p>Capture each inquiry, score it for project fit, and give it an owner and a due date.</p><div id="homepageChannels" class="service-ribbon" aria-label="Marketing channel examples"></div><details><summary>See a real-world example</summary><p class="example" id="example">A past customer recommends your business. The new prospect calls. Your team replies, qualifies the request, sends an estimate and follows up. If the work is won, you can see that it came from a referral.</p><p>AMBER can help capture the source, assign a callback, remind the team about an open estimate and research additional business prospects for approved outreach.</p></details></div>
 </section>
 <div class="flow" role="group" aria-label="Explore how revenue flows">
 <button type="button" data-flow="0" aria-pressed="true"><span>01</span><strong>Discover</strong></button><button type="button" data-flow="1" aria-pressed="false"><span>02</span><strong>Capture</strong></button><button type="button" data-flow="2" aria-pressed="false"><span>03</span><strong>Follow up</strong></button><button type="button" data-flow="3" aria-pressed="false"><span>04</span><strong>Win work</strong></button><button type="button" data-flow="4" aria-pressed="false"><span>05</span><strong>Improve</strong></button>
 </div>
 <p class="flowExplainer" id="flowExplainer" aria-live="polite"></p>
 <div class="layout">
-<section class="panel" id="questionnaire" aria-label="Revenue ecosystem questionnaire">
+<section class="panel animated-border" id="questionnaire" aria-label="Revenue ecosystem questionnaire">
 <div class="progressWrap"><span id="stepCount">Step 1 of 5</span><span>About 4–6 minutes</span></div>
 <progress id="progress" max="5" value="1" aria-label="Questionnaire progress"></progress>
 <noscript><p>Turn on JavaScript to use the questionnaire, or email your answers to james@amberaisystems.com.</p></noscript>
@@ -74,7 +128,7 @@
 <p class="status" id="status" role="status">You can review your answers and share your plan by email.</p>
 </form>
 </section>
-<aside class="panel map" aria-label="Current ecosystem preview">
+<aside class="panel map animated-border" aria-label="Current ecosystem preview">
 <span class="caps">Current-state preview</span><h2>See your ecosystem take shape</h2>
 <p class="note">Your answers populate this preview. See the full diagram on the last step.</p>
 <div class="mapRow"><b>Demand sources</b><span id="mapSources">Add referrals or marketing channels.</span></div>
@@ -96,15 +150,35 @@ const flow=[
  'You record proposals, estimates, signed jobs and losses so you can trace the results.',
  'You see what generates good-fit work, tighten follow-up and decide where to invest next.'
 ];
+// Brand silhouettes sourced from Simple Icons (https://github.com/simple-icons/simple-icons).
+const brandAssets={"facebook":"<svg role=\"img\" viewBox=\"0 0 24 24\" xmlns=\"http://www.w3.org/2000/svg\"><title>Facebook</title><path d=\"M9.101 23.691v-7.98H6.627v-3.667h2.474v-1.58c0-4.085 1.848-5.978 5.858-5.978.401 0 .955.042 1.468.103a8.68 8.68 0 0 1 1.141.195v3.325a8.623 8.623 0 0 0-.653-.036 26.805 26.805 0 0 0-.733-.009c-.707 0-1.259.096-1.675.309a1.686 1.686 0 0 0-.679.622c-.258.42-.374.995-.374 1.752v1.297h3.919l-.386 2.103-.287 1.564h-3.246v8.245C19.396 23.238 24 18.179 24 12.044c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.628 3.874 10.35 9.101 11.647Z\"/></svg>","instagram":"<svg role=\"img\" viewBox=\"0 0 24 24\" xmlns=\"http://www.w3.org/2000/svg\"><title>Instagram</title><path d=\"M7.0301.084c-1.2768.0602-2.1487.264-2.911.5634-.7888.3075-1.4575.72-2.1228 1.3877-.6652.6677-1.075 1.3368-1.3802 2.127-.2954.7638-.4956 1.6365-.552 2.914-.0564 1.2775-.0689 1.6882-.0626 4.947.0062 3.2586.0206 3.6671.0825 4.9473.061 1.2765.264 2.1482.5635 2.9107.308.7889.72 1.4573 1.388 2.1228.6679.6655 1.3365 1.0743 2.1285 1.38.7632.295 1.6361.4961 2.9134.552 1.2773.056 1.6884.069 4.9462.0627 3.2578-.0062 3.668-.0207 4.9478-.0814 1.28-.0607 2.147-.2652 2.9098-.5633.7889-.3086 1.4578-.72 2.1228-1.3881.665-.6682 1.0745-1.3378 1.3795-2.1284.2957-.7632.4966-1.636.552-2.9124.056-1.2809.0692-1.6898.063-4.948-.0063-3.2583-.021-3.6668-.0817-4.9465-.0607-1.2797-.264-2.1487-.5633-2.9117-.3084-.7889-.72-1.4568-1.3876-2.1228C21.2982 1.33 20.628.9208 19.8378.6165 19.074.321 18.2017.1197 16.9244.0645 15.6471.0093 15.236-.005 11.977.0014 8.718.0076 8.31.0215 7.0301.0839m.1402 21.6932c-1.17-.0509-1.8053-.2453-2.2287-.408-.5606-.216-.96-.4771-1.3819-.895-.422-.4178-.6811-.8186-.9-1.378-.1644-.4234-.3624-1.058-.4171-2.228-.0595-1.2645-.072-1.6442-.079-4.848-.007-3.2037.0053-3.583.0607-4.848.05-1.169.2456-1.805.408-2.2282.216-.5613.4762-.96.895-1.3816.4188-.4217.8184-.6814 1.3783-.9003.423-.1651 1.0575-.3614 2.227-.4171 1.2655-.06 1.6447-.072 4.848-.079 3.2033-.007 3.5835.005 4.8495.0608 1.169.0508 1.8053.2445 2.228.408.5608.216.96.4754 1.3816.895.4217.4194.6816.8176.9005 1.3787.1653.4217.3617 1.056.4169 2.2263.0602 1.2655.0739 1.645.0796 4.848.0058 3.203-.0055 3.5834-.061 4.848-.051 1.17-.245 1.8055-.408 2.2294-.216.5604-.4763.96-.8954 1.3814-.419.4215-.8181.6811-1.3783.9-.4224.1649-1.0577.3617-2.2262.4174-1.2656.0595-1.6448.072-4.8493.079-3.2045.007-3.5825-.006-4.848-.0608M16.953 5.5864A1.44 1.44 0 1 0 18.39 4.144a1.44 1.44 0 0 0-1.437 1.4424M5.8385 12.012c.0067 3.4032 2.7706 6.1557 6.173 6.1493 3.4026-.0065 6.157-2.7701 6.1506-6.1733-.0065-3.4032-2.771-6.1565-6.174-6.1498-3.403.0067-6.156 2.771-6.1496 6.1738M8 12.0077a4 4 0 1 1 4.008 3.9921A3.9996 3.9996 0 0 1 8 12.0077\"/></svg>","googleads":"<svg role=\"img\" viewBox=\"0 0 24 24\" xmlns=\"http://www.w3.org/2000/svg\"><title>Google Ads</title><path d=\"M3.9998 22.9291C1.7908 22.9291 0 21.1383 0 18.9293s1.7908-3.9998 3.9998-3.9998 3.9998 1.7908 3.9998 3.9998-1.7908 3.9998-3.9998 3.9998zm19.4643-6.0004L15.4632 3.072C14.3586 1.1587 11.9121.5028 9.9988 1.6074S7.4295 5.1585 8.5341 7.0718l8.0009 13.8567c1.1046 1.9133 3.5511 2.5679 5.4644 1.4646 1.9134-1.1046 2.568-3.5511 1.4647-5.4644zM7.5137 4.8438L1.5645 15.1484A4.5 4.5 0 0 1 4 14.4297c2.5597-.0075 4.6248 2.1585 4.4941 4.7148l3.2168-5.5723-3.6094-6.25c-.4499-.7793-.6322-1.6394-.5878-2.4784z\"/></svg>","googlemaps":"<svg role=\"img\" viewBox=\"0 0 24 24\" xmlns=\"http://www.w3.org/2000/svg\"><title>Google Maps</title><path d=\"M19.527 4.799c1.212 2.608.937 5.678-.405 8.173-1.101 2.047-2.744 3.74-4.098 5.614-.619.858-1.244 1.75-1.669 2.727-.141.325-.263.658-.383.992-.121.333-.224.673-.34 1.008-.109.314-.236.684-.627.687h-.007c-.466-.001-.579-.53-.695-.887-.284-.874-.581-1.713-1.019-2.525-.51-.944-1.145-1.817-1.79-2.671L19.527 4.799zM8.545 7.705l-3.959 4.707c.724 1.54 1.821 2.863 2.871 4.18.247.31.494.622.737.936l4.984-5.925-.029.01c-1.741.601-3.691-.291-4.392-1.987a3.377 3.377 0 0 1-.209-.716c-.063-.437-.077-.761-.004-1.198l.001-.007zM5.492 3.149l-.003.004c-1.947 2.466-2.281 5.88-1.117 8.77l4.785-5.689-.058-.05-3.607-3.035zM14.661.436l-3.838 4.563a.295.295 0 0 1 .027-.01c1.6-.551 3.403.15 4.22 1.626.176.319.323.683.377 1.045.068.446.085.773.012 1.22l-.003.016 3.836-4.561A8.382 8.382 0 0 0 14.67.439l-.009-.003zM9.466 5.868L14.162.285l-.047-.012A8.31 8.31 0 0 0 11.986 0a8.439 8.439 0 0 0-6.169 2.766l-.016.018 3.665 3.084z\"/></svg>","meta":"<svg role=\"img\" viewBox=\"0 0 24 24\" xmlns=\"http://www.w3.org/2000/svg\"><title>Meta</title><path d=\"M6.915 4.03c-1.968 0-3.683 1.28-4.871 3.113C.704 9.208 0 11.883 0 14.449c0 .706.07 1.369.21 1.973a6.624 6.624 0 0 0 .265.86 5.297 5.297 0 0 0 .371.761c.696 1.159 1.818 1.927 3.593 1.927 1.497 0 2.633-.671 3.965-2.444.76-1.012 1.144-1.626 2.663-4.32l.756-1.339.186-.325c.061.1.121.196.183.3l2.152 3.595c.724 1.21 1.665 2.556 2.47 3.314 1.046.987 1.992 1.22 3.06 1.22 1.075 0 1.876-.355 2.455-.843a3.743 3.743 0 0 0 .81-.973c.542-.939.861-2.127.861-3.745 0-2.72-.681-5.357-2.084-7.45-1.282-1.912-2.957-2.93-4.716-2.93-1.047 0-2.088.467-3.053 1.308-.652.57-1.257 1.29-1.82 2.05-.69-.875-1.335-1.547-1.958-2.056-1.182-.966-2.315-1.303-3.454-1.303zm10.16 2.053c1.147 0 2.188.758 2.992 1.999 1.132 1.748 1.647 4.195 1.647 6.4 0 1.548-.368 2.9-1.839 2.9-.58 0-1.027-.23-1.664-1.004-.496-.601-1.343-1.878-2.832-4.358l-.617-1.028a44.908 44.908 0 0 0-1.255-1.98c.07-.109.141-.224.211-.327 1.12-1.667 2.118-2.602 3.358-2.602zm-10.201.553c1.265 0 2.058.791 2.675 1.446.307.327.737.871 1.234 1.579l-1.02 1.566c-.757 1.163-1.882 3.017-2.837 4.338-1.191 1.649-1.81 1.817-2.486 1.817-.524 0-1.038-.237-1.383-.794-.263-.426-.464-1.13-.464-2.046 0-2.221.63-4.535 1.66-6.088.454-.687.964-1.226 1.533-1.533a2.264 2.264 0 0 1 1.088-.285z\"/></svg>","mailchimp":"<svg role=\"img\" viewBox=\"0 0 24 24\" xmlns=\"http://www.w3.org/2000/svg\"><title>MailChimp</title><path d=\"M11.267 0C6.791-.015-1.82 10.246 1.397 12.964l.79.669a3.88 3.88 0 0 0-.22 1.792c.084.84.518 1.644 1.22 2.266.666.59 1.542.964 2.392.964 1.406 3.24 4.62 5.228 8.386 5.34 4.04.12 7.433-1.776 8.854-5.182.093-.24.488-1.316.488-2.267 0-.956-.54-1.352-.885-1.352-.01-.037-.078-.286-.172-.586-.093-.3-.19-.51-.19-.51.375-.563.382-1.065.332-1.35-.053-.353-.2-.653-.496-.964-.296-.311-.902-.63-1.753-.868l-.446-.124c-.002-.019-.024-1.053-.043-1.497-.014-.32-.042-.822-.197-1.315-.186-.668-.508-1.253-.911-1.627 1.112-1.152 1.806-2.422 1.804-3.511-.003-2.095-2.576-2.729-5.746-1.416l-.672.285A678.22 678.22 0 0 0 12.7.504C12.304.159 11.817.002 11.267 0zm.073.873c.166 0 .322.019.465.058.297.084 1.28 1.224 1.28 1.224s-1.826 1.013-3.52 2.426c-2.28 1.757-4.005 4.311-5.037 7.082-.811.158-1.526.618-1.963 1.253-.261-.218-.748-.64-.834-.804-.698-1.326.761-3.902 1.781-5.357C5.834 3.44 9.37.867 11.34.873zm3.286 3.273c.04-.002.06.05.028.074-.143.11-.299.26-.413.414a.04.04 0 0 0 .031.064c.659.004 1.587.235 2.192.574.041.023.012.103-.034.092-.915-.21-2.414-.369-3.97.01-1.39.34-2.45.863-3.224 1.426-.04.028-.086-.023-.055-.06.896-1.035 1.999-1.935 2.987-2.44.034-.018.07.019.052.052-.079.143-.23.447-.278.678-.007.035.032.063.062.042.615-.42 1.684-.868 2.622-.926zm3.023 3.205l.056.001a.896.896 0 0 1 .456.146c.534.355.61 1.216.638 1.845.015.36.059 1.229.074 1.478.034.571.184.651.487.751.17.057.33.098.563.164.706.198 1.125.4 1.39.658.157.162.23.333.253.497.083.608-.472 1.36-1.942 2.041-1.607.746-3.557.935-4.904.785l-.471-.053c-1.078-.145-1.693 1.247-1.046 2.201.417.615 1.552 1.015 2.688 1.015 2.604 0 4.605-1.111 5.35-2.072a.987.987 0 0 0 .06-.085c.036-.055.006-.085-.04-.054-.608.416-3.31 2.069-6.2 1.571 0 0-.351-.057-.672-.182-.255-.1-.788-.344-.853-.891 2.333.72 3.801.039 3.801.039a.072.072 0 0 0 .042-.072.067.067 0 0 0-.074-.06s-1.911.283-3.718-.378c.197-.64.72-.408 1.51-.345a11.045 11.045 0 0 0 3.647-.394c.818-.234 1.892-.697 2.727-1.356.281.618.38 1.299.38 1.299s.219-.04.4.073c.173.106.299.326.213.895-.176 1.063-.628 1.926-1.387 2.72a5.714 5.714 0 0 1-1.666 1.244c-.34.18-.704.334-1.087.46-2.863.935-5.794-.093-6.739-2.3a3.545 3.545 0 0 1-.189-.522c-.403-1.455-.06-3.2 1.008-4.299.065-.07.132-.153.132-.256 0-.087-.055-.179-.102-.243-.374-.543-1.669-1.466-1.409-3.254.187-1.284 1.31-2.189 2.357-2.135.089.004.177.01.266.015.453.027.85.085 1.223.1.625.028 1.187-.063 1.853-.618.225-.187.405-.35.71-.401.028-.005.092-.028.215-.028zm.022 2.18a.42.42 0 0 0-.06.005c-.335.054-.347.468-.228 1.04.068.32.187.595.32.765.175-.02.343-.022.498 0 .089-.205.104-.557.024-.942-.112-.535-.261-.872-.554-.868zm-3.66 1.546a1.724 1.724 0 0 0-1.016.326c-.16.117-.311.28-.29.378.008.032.031.056.088.063.131.015.592-.217 1.122-.25.374-.023.684.094.923.2.239.104.386.173.443.113.037-.038.026-.11-.031-.204-.118-.192-.36-.387-.618-.497a1.601 1.601 0 0 0-.621-.129zm4.082.81c-.171-.003-.313.186-.317.42-.004.236.131.43.303.432.172.003.314-.185.318-.42.004-.236-.132-.429-.304-.432zm-3.58.172c-.05 0-.102.002-.155.008-.311.05-.483.152-.593.247-.094.082-.152.173-.152.237a.075.075 0 0 0 .075.076c.07 0 .228-.063.228-.063a1.98 1.98 0 0 1 1.001-.104c.157.018.23.027.265-.026.01-.016.022-.049-.01-.1-.063-.103-.311-.269-.66-.275zm2.26.4c-.127 0-.235.051-.283.148-.075.154.035.363.246.466.21.104.443.063.52-.09.075-.155-.035-.364-.246-.467a.542.542 0 0 0-.237-.058zm-11.635.024c.048 0 .098 0 .149.003.73.04 1.806.6 2.052 2.19.217 1.41-.128 2.843-1.449 3.069-.123.02-.248.029-.374.026-1.22-.033-2.539-1.132-2.67-2.435-.145-1.44.591-2.548 1.894-2.811.117-.024.252-.04.398-.042zm-.07.927a1.144 1.144 0 0 0-.847.364c-.38.418-.439.988-.366 1.19.027.073.07.094.1.098.064.008.16-.039.22-.2a1.2 1.2 0 0 0 .017-.052 1.58 1.58 0 0 1 .157-.37.689.689 0 0 1 .955-.199c.266.174.369.5.255.81-.058.161-.154.469-.133.721.043.511.357.717.64.738.274.01.466-.143.515-.256.029-.067.005-.107-.011-.125-.043-.053-.113-.037-.18-.021a.638.638 0 0 1-.16.022.347.347 0 0 1-.294-.148c-.078-.12-.073-.3.013-.504.011-.028.025-.058.04-.092.138-.308.368-.825.11-1.317-.195-.37-.513-.602-.894-.65a1.135 1.135 0 0 0-.138-.01z\"/></svg>","youtube":"<svg role=\"img\" viewBox=\"0 0 24 24\" xmlns=\"http://www.w3.org/2000/svg\"><title>YouTube</title><path d=\"M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z\"/></svg>","yelp":"<svg role=\"img\" viewBox=\"0 0 24 24\" xmlns=\"http://www.w3.org/2000/svg\"><title>Yelp</title><path d=\"m7.6885 15.1415-3.6715.8483c-.3769.0871-.755.183-1.1452.155-.2611-.0188-.5122-.0414-.7606-.213a1.179 1.179 0 0 1-.331-.3594c-.3486-.5519-.3656-1.3661-.3697-2.0004a6.2874 6.2874 0 0 1 .3314-2.0642 1.857 1.857 0 0 1 .1073-.2474 2.3426 2.3426 0 0 1 .1255-.2165 2.4572 2.4572 0 0 1 .1563-.1975 1.1736 1.1736 0 0 1 .399-.2831 1.082 1.082 0 0 1 .4592-.0837c.2355.0016.5139.052.91.1734.0555.0191.1237.0382.1856.0572.3277.1013.7048.2404 1.1499.3987.6863.2404 1.3663.487 2.0463.7397l1.2117.4423c.2217.0807.4363.18.6412.297.174.0984.3273.2298.4512.387a1.217 1.217 0 0 1 .192.4309 1.2205 1.2205 0 0 1-.872 1.4522c-.0468.0151-.0852.0239-.1085.0293l-1.105.2553-.0031-.001zM18.8208 7.565a1.8506 1.8506 0 0 0-.2042-.1754 2.4082 2.4082 0 0 0-.2077-.1394 2.3607 2.3607 0 0 0-.2269-.109 1.1705 1.1705 0 0 0-.482-.0796 1.0862 1.0862 0 0 0-.4498.1263c-.2107.1048-.4388.2732-.742.5551-.042.0417-.0947.0886-.142.133-.2502.2351-.5286.5252-.8599.863a114.6363 114.6363 0 0 0-1.5166 1.5629l-.8962.9293a4.1897 4.1897 0 0 0-.4466.5483 1.541 1.541 0 0 0-.2364.5459 1.2199 1.2199 0 0 0 .0107.4518l.0046.02a1.218 1.218 0 0 0 1.4184.923 1.162 1.162 0 0 0 .1105-.0213l4.7781-1.104c.3766-.087.7587-.1667 1.097-.3631.2269-.1316.4428-.262.5909-.5252a1.1793 1.1793 0 0 0 .1405-.4683c.0733-.6512-.2668-1.3908-.5403-1.963a6.2792 6.2792 0 0 0-1.2001-1.7103zM8.9703.0754a8.6724 8.6724 0 0 0-.83.1564c-.2754.066-.548.1383-.8146.2236-.868.2844-2.0884.8063-2.295 1.8065-.1165.5655.1595 1.1439.3737 1.66.2595.6254.614 1.1889.9373 1.7777.8543 1.5545 1.7245 3.0993 2.5922 4.6457.259.4617.5416 1.0464 1.043 1.2856a1.058 1.058 0 0 0 .1013.0383c.2248.0851.4699.1016.7041.0471a4.3015 4.3015 0 0 0 .0418-.0097 1.2136 1.2136 0 0 0 .5658-.3397 1.1033 1.1033 0 0 0 .079-.0822c.3463-.435.3454-1.0833.3764-1.6134.1042-1.771.2139-3.5423.3009-5.3142.0332-.6712.1055-1.3333.0655-2.0096-.0328-.5579-.0368-1.1984-.3891-1.6563-.6218-.8073-1.9476-.741-2.8523-.6158zm2.084 15.9505a1.1053 1.1053 0 0 0-1.2306-.4145 1.1398 1.1398 0 0 0-.1526.0633 1.4806 1.4806 0 0 0-.2171.1354c-.1992.1475-.3668.3392-.5196.5315-.0386.049-.074.1143-.12.1562l-.7686 1.0573a113.9168 113.9168 0 0 0-1.2913 1.789c-.278.3895-.5184.7184-.7083 1.0094-.036.0547-.0734.116-.1075.1647-.2277.3522-.3566.6092-.4228.8381a1.0945 1.0945 0 0 0-.046.4721c.0211.1655.0768.3246.1635.467.046.0715.0957.1406.1487.207a2.334 2.334 0 0 0 .1754.1825 1.843 1.843 0 0 0 .2108.1732c.5304.369 1.1112.6342 1.722.8391a6.0958 6.0958 0 0 0 1.5716.3004c.091.0046.1821.0025.2728-.006a2.3878 2.3878 0 0 0 .2506-.0351 2.3862 2.3862 0 0 0 .2447-.071 1.1927 1.1927 0 0 0 .4175-.2658c.1127-.113.1994-.249.2541-.3989.0889-.2214.1473-.5026.1857-.92.0034-.0593.0118-.1305.0177-.1958.0304-.3463.0443-.7531.0666-1.2315.0375-.7357.067-1.4681.0903-2.2026 0 0 .0495-1.3053.0494-1.306.0113-.3008.002-.6342-.0814-.9336a1.396 1.396 0 0 0-.1756-.4054zm8.6754 2.0439c-.1605-.176-.3878-.3514-.7462-.5682-.0518-.0288-.1124-.0674-.1684-.1009-.2985-.1795-.658-.3684-1.078-.5965a120.7615 120.7615 0 0 0-1.9427-1.042l-1.1515-.6107c-.0597-.0175-.1203-.0607-.1766-.0878-.2212-.1058-.4558-.2045-.6992-.2498a1.4915 1.4915 0 0 0-.2545-.0265 1.1527 1.1527 0 0 0-.1648.01 1.1077 1.1077 0 0 0-.9227.9133 1.4186 1.4186 0 0 0 .0159.439c.0563.3065.1932.6096.3346.875l.615 1.1526c.3422.65.6884 1.2963 1.0435 1.9406.229.4202.4196.7799.5982 1.078.0338.056.0721.1163.1011.1682.2173.3584.392.584.569.7458.1146.1107.252.195.4026.247.1583.0525.326.071.4919.0546a2.368 2.368 0 0 0 .251-.0435c.0817-.022.1622-.048.241-.0784a1.863 1.863 0 0 0 .2475-.1143 6.1018 6.1018 0 0 0 1.2818-.9597c.4596-.4522.8659-.9454 1.182-1.51.044-.08.0819-.163.1138-.2483a2.49 2.49 0 0 0 .0773-.2411c.0186-.083.033-.1669.0429-.2513a1.188 1.188 0 0 0-.0565-.491 1.0933 1.0933 0 0 0-.248-.4041zm2.86 3.742a.8523.8523 0 0 1-.111.4236c-.074.132-.178.2377-.3115.3172a.8428.8428 0 0 1-.4385.119.847.847 0 0 1-.4373-.1179.8526.8526 0 0 1-.3125-.3171.8548.8548 0 0 1-.111-.4248c0-.1526.038-.2958.1143-.4294a.8405.8405 0 0 1 .315-.3159.849.849 0 0 1 .4315-.1156.8514.8514 0 0 1 .4294.1144.84.84 0 0 1 .316.3148.8494.8494 0 0 1 .1156.4317zm-.1202 0c0-.1328-.0332-.256-.0996-.3698s-.1564-.2038-.2702-.2702a.7125.7125 0 0 0-.371-.1007.7204.7204 0 0 0-.3698.0996.7487.7487 0 0 0-.2713.2702.7181.7181 0 0 0-.0996.3709c0 .132.0332.2557.0996.371a.7355.7355 0 0 0 .2713.2713.7354.7354 0 0 0 .3698.0985.7205.7205 0 0 0 .3698-.0996.7423.7423 0 0 0 .2702-.2691.7186.7186 0 0 0 .1008-.3721zm-.577.0584.2724.4522h-.1922l-.237-.4052h-.1546v.4052h-.1695v-1.02h.2988c.1268 0 .2195.0247.2783.0744.0595.0496.0892.1252.0892.2267a.2785.2785 0 0 1-.0492.1625c-.032.0466-.0775.0813-.1362.1042zm-.0412-.1408a.1532.1532 0 0 0 .056-.1214c0-.0573-.0164-.0981-.0491-.1225-.0329-.0251-.0847-.0377-.1557-.0377h-.1214v.3285h.1237c.061 0 .1098-.0157.1465-.047z\"/></svg>","nextdoor":"<svg role=\"img\" viewBox=\"0 0 24 24\" xmlns=\"http://www.w3.org/2000/svg\"><title>Nextdoor</title><path d=\"M14.65 9.997a.069.069 0 0 0-.07.069v1.415c-.123-.177-.42-.37-.805-.37-.745 0-1.316.659-1.316 1.445 0 .787.571 1.447 1.316 1.447.386 0 .682-.194.806-.372v.221c0 .05.04.09.09.09h.607a.07.07 0 0 0 .07-.07v-3.806a.069.069 0 0 0-.07-.069zm-3.913.404a.07.07 0 0 0-.069.07c0 .779.064.7-.504.7a.09.09 0 0 0-.09.09v.486c0 .05.04.089.09.089h.504v1.136c0 .676.476 1.003 1.07 1.003.183 0 .32-.017.434-.046a.07.07 0 0 0 .052-.067v-.526a.07.07 0 0 0-.086-.066.984.984 0 0 1-.227.023c-.33 0-.476-.133-.476-.47v-.987h.608a.07.07 0 0 0 .07-.069v-.527a.069.069 0 0 0-.07-.069h-.608v-.701a.069.069 0 0 0-.069-.07zm-8.396.676c-.516 0-.955.236-1.201.598-.02.03-.055.095-.102.095-.226.002-.24-.276-.247-.524a.07.07 0 0 0-.069-.066l-.653-.004a.07.07 0 0 0-.069.07c.014.606.126 1.018.86 1.181.04.01.068.045.068.087v1.36c0 .037.03.068.069.068h.634a.07.07 0 0 0 .069-.07V12.47c0-.312.221-.667.64-.667.4 0 .642.355.642.667v1.404c0 .038.03.069.069.069h.634a.07.07 0 0 0 .069-.07v-1.508c0-.72-.616-1.287-1.413-1.287zm3.207.033c-.851 0-1.472.626-1.472 1.446 0 .876.65 1.431 1.483 1.447.655.012 1.09-.363 1.194-.494a.068.068 0 0 0-.015-.097l-.435-.34c-.047-.047-.084-.021-.112.001-.07.057-.203.22-.626.237-.37.015-.7-.205-.745-.576h2.03a.07.07 0 0 0 .069-.065c.006-.082.006-.142.006-.196 0-.897-.644-1.363-1.377-1.363zm11.652 0c-.812 0-1.472.637-1.472 1.446 0 .81.66 1.447 1.472 1.447.812 0 1.472-.638 1.472-1.447s-.66-1.446-1.472-1.446zm3.229 0c-.812 0-1.472.637-1.472 1.446 0 .81.66 1.447 1.472 1.447.812 0 1.472-.638 1.472-1.447s-.66-1.446-1.472-1.446zm3.314.028a.745.745 0 0 0-.695.476v-.374a.069.069 0 0 0-.069-.069h-.628a.069.069 0 0 0-.07.07v2.632a.07.07 0 0 0 .07.069h.628a.07.07 0 0 0 .07-.07v-1.255c0-.454.24-.737.604-.737.092 0 .175.013.26.035A.069.069 0 0 0 24 11.85v-.624a.07.07 0 0 0-.056-.068.938.938 0 0 0-.201-.02zm-16.666.033a.069.069 0 0 0-.058.108l.88 1.305L7 13.832a.07.07 0 0 0 .056.11h.745a.068.068 0 0 0 .056-.03l.564-.79.563.79a.069.069 0 0 0 .056.03h.74a.069.069 0 0 0 .057-.11l-.899-1.248.88-1.305a.069.069 0 0 0-.058-.108h-.738a.07.07 0 0 0-.058.03l-.548.818-.549-.817a.07.07 0 0 0-.057-.03zm-1.552.565c.286 0 .566.155.633.482h-1.31c.073-.338.392-.482.677-.482zm8.412.067c.42 0 .705.321.705.753 0 .433-.285.754-.705.754s-.705-.321-.705-.754c0-.432.285-.753.705-.753zm3.263.016c.403 0 .694.31.694.737s-.291.737-.694.737c-.403 0-.7-.31-.7-.737 0-.426.297-.737.7-.737zm3.229 0c.403 0 .694.31.694.737s-.291.737-.694.737c-.403 0-.7-.31-.7-.737 0-.426.297-.737.7-.737z\"/></svg>","quickbooks":"<svg role=\"img\" viewBox=\"0 0 24 24\" xmlns=\"http://www.w3.org/2000/svg\"><title>QuickBooks</title><path d=\"M12 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0zm.642 4.1335c.9554 0 1.7296.776 1.7296 1.7332v9.0667h1.6c1.614 0 2.9275-1.3156 2.9275-2.933 0-1.6173-1.3136-2.9333-2.9276-2.9333h-.6654V7.3334h.6654c2.5722 0 4.6577 2.0897 4.6577 4.667 0 2.5774-2.0855 4.6666-4.6577 4.6666H12.642zM7.9837 7.333h3.3291v12.533c-.9555 0-1.73-.7759-1.73-1.7332V9.0662H7.9837c-1.6146 0-2.9277 1.316-2.9277 2.9334 0 1.6175 1.3131 2.9333 2.9277 2.9333h.6654v1.7332h-.6654c-2.5725 0-4.6577-2.0892-4.6577-4.6665 0-2.5771 2.0852-4.6666 4.6577-4.6666Z\"/></svg>","google":"<svg role=\"img\" viewBox=\"0 0 24 24\" xmlns=\"http://www.w3.org/2000/svg\"><title>Google</title><path d=\"M12.48 10.92v3.28h7.84c-.24 1.84-.853 3.187-1.787 4.133-1.147 1.147-2.933 2.4-6.053 2.4-4.827 0-8.6-3.893-8.6-8.72s3.773-8.72 8.6-8.72c2.6 0 4.507 1.027 5.907 2.347l2.307-2.307C18.747 1.44 16.133 0 12.48 0 5.867 0 .307 5.387.307 12s5.56 12 12.173 12c3.573 0 6.267-1.173 8.373-3.36 2.16-2.16 2.84-5.213 2.84-7.667 0-.76-.053-1.467-.173-2.053H12.48z\"/></svg>","gmail":"<svg role=\"img\" viewBox=\"0 0 24 24\" xmlns=\"http://www.w3.org/2000/svg\"><title>Gmail</title><path d=\"M24 5.457v13.909c0 .904-.732 1.636-1.636 1.636h-3.819V11.73L12 16.64l-6.545-4.91v9.273H1.636A1.636 1.636 0 0 1 0 19.366V5.457c0-2.023 2.309-3.178 3.927-1.964L5.455 4.64 12 9.548l6.545-4.91 1.528-1.145C21.69 2.28 24 3.434 24 5.457z\"/></svg>","tiktok":"<svg role=\"img\" viewBox=\"0 0 24 24\" xmlns=\"http://www.w3.org/2000/svg\"><title>TikTok</title><path d=\"M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z\"/></svg>"};
+const servicesWithLogo={
+ 'Website / organic search':['google','#eaf1ff'],
+ 'Google Business Profile / Maps':['googlemaps','#a8e6c8'],
+ 'Google Ads':['googleads','#ffdf8b'],
+ 'Facebook organic':['facebook','#99c5ff'],
+ 'Instagram organic':['instagram','#ffb3d8'],
+ 'Meta paid ads':['meta','#a8caff'],
+ 'YouTube':['youtube','#ffabab'],
+ 'TikTok':['tiktok','#bbf0ec'],
+ 'Yelp':['yelp','#ffabab'],
+ 'Nextdoor':['nextdoor','#b7edb4'],
+ 'Mailchimp':['mailchimp','#fde68a'],
+ 'Office email':['gmail','#ffd2bc'],
+ 'Inbound marketing email or campaign replies':['gmail','#ffd2bc'],
+ 'Email marketing':['gmail','#ffd2bc'],
+ 'Direct outreach':['gmail','#ffd2bc'],
+ 'Construction software integrated with QuickBooks':['quickbooks','#b9e7ac']
+};
 const quickBooksConstruction='Construction software integrated with QuickBooks';
 const questions=[
  {title:'Tell us about your business',desc:'Start with your business contact details and the work you want customers to find.',inputs:[
  ['company','Business name','text','',true],['contact','Your name','text','',true],['email','Business email','email','name@company.com',true],['phone','Business phone','tel','(555) 012-3456'],['services','Main services','text','Example: custom homes, additions, remodels']]},
  {title:'What marketing and tools do you use?',desc:'Check what you use today. Include referrals and offline marketing.',inputs:[
- ['sources','Marketing and lead sources','chips',['Word of mouth / referrals','Business or trade partners','Website / organic search','Google Business Profile / Maps','Google Ads','Facebook organic','Instagram organic','Meta paid ads','Email marketing','Directories / marketplaces','Events, signs or print','Direct outreach','Repeat customers','Other / not sure']],
+ ['sources','Marketing and lead sources','chips',['Word of mouth / referrals','Business or trade partners','Website / organic search','Google Business Profile / Maps','Google Ads','Facebook organic','Instagram organic','Meta paid ads','Email marketing','YouTube','TikTok','Yelp','Nextdoor','Mailchimp','Directories / marketplaces','Events, signs or print','Direct outreach','Repeat customers','Other / not sure']],
  ['toolsUsed','Tools your team uses','chips',['CRM / lead tracking','Spreadsheet / manual list',quickBooksConstruction,'Estimating software','Scheduling / calendar','Business phone system','Shared inbox','Email campaign software','Website forms','Other / not sure']] ]},
  {title:'What happens after someone reaches out?',desc:'Tell us how requests reach the team, who responds and how you follow up.',inputs:[
- ['intake','Where do inquiries land?','chips',['Main phone','Office email','Website form','Social messages','Google or Meta lead forms','In person / partner introduction','Other / not sure']],
+ ['intake','Where do inquiries land?','chips',['Main phone','Office email','Inbound marketing email or campaign replies','Website form','Social messages','Google or Meta lead forms','In person / partner introduction','Other / not sure']],
  ['leadOwner','Who answers or assigns new inquiries?','text','Role or team name'],['reply','Typical time to a first human reply','select',['Within an hour','Same business day','Next business day','Two or more days','Varies / not tracked']],
  ['tracking','Where do you track leads and follow-ups?','text','CRM, spreadsheet, inbox, memory or other'],['close','How do quotes become jobs, and how do you track wins?','area','Describe the steps and how you record estimates, signed jobs or losses'],['pain','What falls through the cracks?','text','Missed calls, open quotes, slow follow-up, unclear ownership']]},
  {title:'Which jobs do you want more of?',desc:'Tell us what a good-fit job looks like and how much new work your team can handle.',inputs:[
@@ -125,13 +199,39 @@ const lastStep=questions.length-1;
 const storeKey='amber-revenue-discovery:v1:'+(profile?'jjh':'standard');
 let current=0;
 function button(text,id){return el('button',{type:'button',textContent:text,id});}
+function serviceIcon(label,fallback=''){
+ const brand=servicesWithLogo[label];
+ if(!brand&&!fallback)return null;
+ const icon=el('span',{className:'service-icon'+(brand?'':' fallback')});
+ icon.setAttribute('aria-hidden','true');
+ if(brand){
+  const [slug,color]=brand;
+  icon.style.backgroundColor=color;
+  icon.append(el('img',{alt:'',src:'data:image/svg+xml;charset=utf-8,'+encodeURIComponent(brandAssets[slug])}));
+ }else icon.textContent=fallback;
+ return icon;
+}
+function addServiceBadge(parent,label,fallback=''){
+ const badge=el('span',{className:'service-badge'});
+ const icon=serviceIcon(label,fallback);
+ if(icon)badge.append(icon);
+ badge.append(el('span',{textContent:label}));
+ parent.append(badge);
+}
+[
+ 'Google Business Profile / Maps','Google Ads','Facebook organic','Instagram organic',
+ 'Meta paid ads','Email marketing','YouTube','TikTok','Yelp','Nextdoor'
+].forEach(label=>addServiceBadge(by('homepageChannels'),label));
 function field(q){
  const [key,label,kind,options,required]=q;let node,controls;
  if(kind==='chips'){
   node=el('fieldset',{className:'full'});node.append(el('legend',{textContent:label}));const group=el('div',{className:'picks'});controls=options.map((name,i)=>{
    const lab=el('label',{className:'pill'});const input=el('input',{type:'checkbox',value:name,id:key+'-'+i,name:key});
    input.defaultChecked=Boolean(profile&&key==='toolsUsed'&&name===quickBooksConstruction);
-   lab.append(input,el('span',{textContent:name}));group.append(lab);return input;
+   const icon=serviceIcon(name);
+   lab.append(input);
+   if(icon)lab.append(icon);
+   lab.append(el('span',{textContent:name}));group.append(lab);return input;
   });node.append(group);
  }else{
   node=el('label',{className:'field'+(kind==='area'?' full':'')});node.append(el('span',{textContent:label+(required?' *':'')}));
@@ -149,21 +249,22 @@ questions.forEach((s,i)=>{
  sec.append(h,el('p',{className:'desc',textContent:s.desc}));
  if(i===lastStep){
   const diagrams=el('div',{className:'diagram-grid'});
-  const currentCard=el('section',{className:'diagram-card'});
+  const currentCard=el('section',{className:'diagram-card animated-border'});
   currentCard.append(el('h3',{textContent:'How you win work today'}),el('ol',{id:'currentDiagram',className:'funnel'}));
-  const proposal=el('section',{className:'diagram-card proposal',id:'proposedCard',hidden:true});
-  proposal.append(el('h3',{id:'proposedHeading',textContent:'Proposed AMBER AI funnel',tabIndex:-1}),el('ol',{id:'proposedDiagram',className:'funnel'}));
+  const proposal=el('section',{className:'diagram-card proposal animated-border',id:'proposedCard',hidden:true});
+  proposal.append(el('h3',{id:'proposedHeading',textContent:'Proposed AMBER AI funnel',tabIndex:-1}),el('div',{id:'proposedChannels',className:'service-ribbon'}),el('ol',{id:'proposedDiagram',className:'funnel'}));
   diagrams.append(currentCard,proposal);sec.append(diagrams);
   const actions=el('div',{className:'actions result-actions'});
   const generate=button('Generate my AMBER revenue plan','generate');
   generate.className='primary';
-  generate.setAttribute('aria-controls','proposedCard campaign');
+  generate.setAttribute('aria-controls','proposedCard leadScoreDemo campaign');
   generate.setAttribute('aria-expanded','false');
   actions.append(generate);sec.append(actions);
-  const campaign=el('section',{id:'campaign',className:'campaign',hidden:true});
-  const heading=el('h3',{id:'planHeading',textContent:'How targeted outreach would work',tabIndex:-1});
+  sec.append(createScoreDemo());
+  const campaign=el('section',{id:'campaign',className:'campaign animated-border',hidden:true});
+  const heading=el('h3',{id:'planHeading',textContent:'Inbound and outbound email follow-up',tabIndex:-1});
   campaign.append(heading);
-  campaign.append(el('p',{textContent:'Reach eligible businesses and referral partners across the full target market. Combine direct introductions, trade and community partnerships, project showcases and personalized email.'}));
+  campaign.append(buildEmailLanes());
   campaign.append(el('p',{textContent:'Email 1 offers a few options. Choose one below to preview how a verified click routes the lead and triggers a relevant second email.'}));
   const choices=el('div',{className:'picks'});
   choices.setAttribute('aria-label','Preview a first email selection');
@@ -218,11 +319,89 @@ function map(){
  by('mapClose').textContent=val('close')||'Tell us how you record outcomes.';
  by('mapGoal').textContent=[...val('goal'),val('target')].filter(Boolean).join(' · ')||'Tell us what you want to improve.';
 }
+function buildEmailLanes(){
+ const lanes=el('div',{className:'lane-grid'});
+ const definitions=[
+  ['Inbound email',[
+   'Capture the message or reply, record the marketing source and acknowledge receipt.',
+   'Score the inquiry and assign a person with a response deadline.',
+   'Remind the owner before the deadline, escalate overdue items and pause automated replies when a person takes over.'
+  ]],
+  ['Outbound email',[
+   'Build eligible prospect and partner lists. Personalize Email 1 with project, portfolio and referral options.',
+   'A verified selection updates the lead record and queues the relevant Email 2 once.',
+   'A reply creates a human follow-up task. Honor opt-outs and stop automation on replies or delivery failures.'
+  ]]
+ ];
+ definitions.forEach(([title,steps])=>{
+  const lane=el('section',{className:'lane'});
+  const heading=el('h4');
+  heading.append(serviceIcon('Email marketing'),el('span',{textContent:title}));
+  const list=el('ol');
+  steps.forEach(step=>list.append(el('li',{textContent:step})));
+  lane.append(heading,list);
+  lanes.append(lane);
+ });
+ return lanes;
+}
 const emailChoices=[
  {label:'Plan a project',route:'New project inquiry',subject:'Let’s talk through your project',body:'Ask for the project type, location, budget range and target date. Offer a consultation once the team confirms fit.'},
  {label:'See relevant work',route:'Portfolio follow-up',subject:'Examples for the work you have in mind',body:'Share related project examples and invite the prospect to describe what they are planning.'},
  {label:'Make a referral or partner',route:'Referral or partner inquiry',subject:'Let’s connect on a referral or partnership',body:'Ask what work or introductions the partner sees and offer a short call to discuss how to work together.'}
 ];
+const scoringFactors=['Project/service fit','Budget fit','Start timing','Service area','Engagement'];
+const leadExamples=[
+ {id:'inbound-fit',label:'Qualified inbound inquiry',points:[30,25,15,10,10],channel:'Inbound email from a website inquiry',owner:'Intake coordinator',due:'Within 1 business hour',action:'Acknowledge the inquiry, call to confirm scope and offer a consultation.',check:'Remind the owner before the deadline. Escalate overdue inquiries to the sales lead.'},
+ {id:'outbound-click',label:'Outbound email selection',points:[25,10,5,10,15],channel:'Outbound email • verified portfolio selection',owner:'Outreach coordinator',due:'Same business day',action:'Queue the portfolio follow-up and ask for scope, timing and a budget range.',check:'Create a human task on reply. Stop the automated sequence when that task is assigned.'},
+ {id:'budget-gap',label:'Low-fit inquiry',points:[15,0,5,10,5],channel:'Inbound email with budget below the project minimum',owner:'Intake coordinator',due:'Next business day',action:'Confirm scope and budget. Route to nurture, referral or closed if it remains below the minimum.',check:'Record the reason and the next review date. Escalate if a promised response is overdue.'}
+];
+function createScoreDemo(){
+ const panel=el('section',{id:'leadScoreDemo',className:'score-module animated-border',hidden:true});
+ panel.append(el('h3',{textContent:'See how AMBER scores and routes a lead'}),el('p',{className:'module-copy',textContent:'Compare sample leads. The proposed 100-point score gives each lead a follow-up route, owner and due time.'}));
+ const label=el('label',{className:'field',htmlFor:'leadExample'});
+ label.append(el('span',{textContent:'Sample lead'}));
+ const select=el('select',{id:'leadExample'});
+ select.setAttribute('aria-label','Sample lead');
+ [
+  ['inbound-fit','Qualified inbound inquiry'],
+  ['outbound-click','Outbound email selection'],
+  ['budget-gap','Low-fit inquiry']
+ ].forEach(([value,textContent])=>select.append(el('option',{value,textContent})));
+ label.append(select);
+ const details=el('div',{id:'scoreDetails',className:'score-grid'});
+ details.setAttribute('aria-live','polite');
+ panel.append(label,details);
+ select.addEventListener('change',()=>renderLeadScore());
+ return panel;
+}
+function renderLeadScore(){
+ const example=leadExamples.find(item=>item.id===by('leadExample').value)||leadExamples[0];
+ const score=example.points.reduce((sum,value)=>sum+value,0);
+ const bucket=score>=75?'Priority follow-up':score>=50?'Qualify and follow up':'Review or nurture';
+ const sheet=el('section',{className:'score-sheet'});
+ const headline=el('div',{className:'score-headline'});
+ headline.append(el('strong',{className:'score-number',textContent:score+' / 100'}),el('span',{className:'score-bucket',textContent:bucket}));
+ const meter=el('progress',{className:'score-meter',max:100,value:score});
+ meter.setAttribute('aria-label','Example lead score');
+ const factors=el('dl',{className:'factor-list'});
+ [30,25,15,10,20].forEach((max,i)=>{
+  const row=el('div',{className:'factor-row'});
+  row.append(el('dt',{textContent:scoringFactors[i]}),el('dd',{textContent:example.points[i]+' / '+max}));
+  factors.append(row);
+ });
+ sheet.append(headline,meter,factors);
+ const route=el('section',{className:'route-sheet'});
+ route.append(el('strong',{textContent:'Follow-up assignment'}));
+ const list=el('div',{className:'route-list'});
+ [['Source',example.channel],['Owner',example.owner],['Due',example.due],['Next action',example.action],['Follow-through',example.check]].forEach(([title,textContent])=>{
+  const row=el('div',{className:'route-row'});
+  row.append(el('b',{textContent:title}),el('span',{textContent}));
+  list.append(row);
+ });
+ route.append(list);
+ by('scoreDetails').replaceChildren(sheet,route);
+ if(generatedPlan)by('summaryText').value=exportText();
+}
 let generatedPlan=false;
 let selectedEmail=0;
 function currentStages(){
@@ -248,12 +427,18 @@ function proposedStages(){
  return [
   ['Current marketing and intake',channelList.join(' · ')||'Confirm the channels to connect'],
   ['New outreach and referral sources','AMBER Lead Generation checks project and budget fit, then builds eligible lists for email, local partnerships and direct introductions. '+projectCriteria()],
-  ['One lead funnel','Route inquiries, calls, forms, referrals and outreach replies to one queue. Match duplicates and keep each lead’s source and email selection.'],
-  ['Qualification and next action','Check scope, budget, location and timing. Assign high-fit leads for human follow-up. '+(priorities.join(' · ')||'Confirm the team’s weekly follow-up capacity.')],
+  ['One lead funnel','Bring inbound email, calls, forms, social inquiries and outbound replies into one queue. Merge duplicate records and keep source and email selections.'],
+  ['Lead score, owner and due time','Score fit, budget, timing, service area and engagement. Route each lead, set a response deadline and escalate overdue tasks. '+(priorities.join(' · ')||'Confirm the team’s weekly follow-up capacity.')],
   ['Consultation, quote and signed work',val('toolsUsed').includes(quickBooksConstruction)
    ? 'Hand off qualified opportunities to the existing construction software for estimating and job setup. Keep the existing QuickBooks connection for accounting and track signed work by lead source.'
    : 'Track consultations, estimates and wins by source. Use the results to increase outreach where qualified leads turn into jobs.']
  ];
+}
+function renderProposedDiagram(){
+ const labels=[...new Set([...val('sources'),...val('intake')])].filter(label=>servicesWithLogo[label]);
+ by('proposedChannels').replaceChildren();
+ labels.forEach(label=>addServiceBadge(by('proposedChannels'),label));
+ renderDiagram('proposedDiagram',proposedStages());
 }
 function renderDiagram(id,stages){
  const container=by(id);
@@ -294,9 +479,11 @@ by('generate').addEventListener('click',()=>{
  generatedPlan=true;
  by('proposedCard').hidden=false;
  by('campaign').hidden=false;
+ by('leadScoreDemo').hidden=false;
  by('generate').textContent='Refresh my AMBER plan';
  by('generate').setAttribute('aria-expanded','true');
- renderDiagram('proposedDiagram',proposedStages());
+ renderProposedDiagram();
+ renderLeadScore();
  renderEmailPreview(selectedEmail);
  by('proposedHeading').focus({preventScroll:true});
  by('proposedCard').scrollIntoView({block:'nearest'});
@@ -316,6 +503,11 @@ function exportText(){
  if(generatedPlan){
   s.push('','PROPOSED AMBER AI REVENUE ECOSYSTEM');
   proposedStages().forEach(([label,detail])=>s.push('- '+label+': '+detail));
+  s.push('','LEAD SCORING AND FOLLOW-UP',
+   'Proposed score weights: project fit 30, budget 25, timing 15, service area 10, engagement 20.',
+   '75–100: priority follow-up. 50–74: qualify and follow up. 0–49: review or nurture.',
+   'Each lead gets one owner, a next action and a due time. Send reminders and escalate overdue tasks.',
+   'Inbound: acknowledge, score and assign. Outbound: send a tailored first email, queue a relevant second email after a verified selection, and hand replies to a person.');
   s.push('','FIRST EMAIL AND FOLLOW-UP');
   emailChoices.forEach(choice=>s.push('- '+choice.label+' → '+choice.route+' → '+choice.subject));
   s.push('One follow-up per eligible lead and selection. Stop automation on replies, opt-outs or delivery failures.');
@@ -332,7 +524,7 @@ function show(n,focus=true){
  by('questionnaire').parentElement.classList.toggle('results-layout',n===lastStep);
  if(n===lastStep){
   renderDiagram('currentDiagram',currentStages());
-  if(generatedPlan)renderDiagram('proposedDiagram',proposedStages());
+  if(generatedPlan)renderProposedDiagram();
   by('summaryText').value=exportText();
   by('emailDraft').href='mailto:'+recipient+'?subject='+encodeURIComponent('Revenue discovery questionnaire')+'&body='+encodeURIComponent('Hi James,\n\nHere are my revenue discovery answers.\n\n[Paste the copied answers here or attach the downloaded file.]\n');
  }
@@ -371,6 +563,8 @@ by('clear').addEventListener('click',()=>{
  selectedEmail=0;
  by('proposedCard').hidden=true;
  by('campaign').hidden=true;
+ by('leadScoreDemo').hidden=true;
+ by('leadExample').value='inbound-fit';
  by('generate').textContent='Generate my AMBER revenue plan';
  by('generate').setAttribute('aria-expanded','false');
  map();show(0);announce(removed?'Answers cleared.':'Answers cleared on this page. Your browser did not let us remove a saved draft.');
