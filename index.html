@@ -14,7 +14,7 @@
 .flow{display:grid;grid-template-columns:repeat(5,1fr);border:1px solid var(--line);border-radius:13px;overflow:hidden;margin-bottom:22px;background:#121b24} .flow button{border:0;border-right:1px solid var(--line);border-radius:0;background:transparent;color:var(--muted);min-width:0;text-align:left;padding:13px;position:relative} .flow button:last-child{border:0} .flow button span{display:block;color:var(--gold);font-size:.72rem;letter-spacing:.07em} .flow button strong{display:block;color:var(--text);font-size:.92rem} .flow button[aria-pressed=true]{background:#302820} .flow button[aria-pressed=true]:after{content:"";position:absolute;inset:auto 0 0;height:3px;background:var(--gold);animation:bar .35s ease both;transform-origin:left} .flow button:focus-visible{outline-offset:-4px} .flowExplainer{margin:-12px 0 25px;padding:0 2px;color:var(--muted);font-size:.91rem;min-height:48px}
 .layout{display:grid;grid-template-columns:minmax(0,1.9fr) minmax(0,1fr);gap:18px;align-items:start;padding-bottom:36px} .panel{background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:23px;min-width:0;box-shadow:0 20px 60px #0002} .map{position:sticky;top:16px} .map h2{font-size:1.35rem} .mapRow{padding:11px 0;border-top:1px solid var(--line);overflow-wrap:anywhere} .mapRow b{display:block;color:var(--gold);font-size:.77rem;letter-spacing:.04em;text-transform:uppercase;margin-bottom:3px} .mapRow span{color:var(--text);font-size:.91rem} .nextbox{background:#1c2d29;color:#d7f8e7;border:1px solid #406e5d;border-radius:10px;padding:11px 12px;margin-top:11px;font-size:.88rem}
 .progressWrap{display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:.84rem;font-weight:730;color:var(--muted)} progress{width:100%;height:6px;appearance:none;margin:13px 0 11px;border:0;border-radius:8px;overflow:hidden;background:var(--raised)} progress::-webkit-progress-bar{background:var(--raised)} progress::-webkit-progress-value{background:var(--gold);transition:width .35s ease} progress::-moz-progress-bar{background:var(--gold)} .step{padding-top:5px} .step.enter{animation:enter .28s ease both}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:13px 14px}.full{grid-column:1/-1} label.field{display:block;font-size:.91rem;font-weight:670} label.field span{display:block;margin-bottom:6px} input:not([type=checkbox]),select,textarea{display:block;width:100%;min-width:0;padding:.62rem .72rem;background:#0e1620;border:1px solid var(--line);border-radius:8px;color:var(--text);font:inherit;font-weight:400;line-height:1.35} input::placeholder,textarea::placeholder{color:#93a7b8} textarea{min-height:76px;resize:vertical} .minor{font-size:.81rem;color:var(--muted);font-weight:450} .desc{margin-bottom:15px} fieldset{border:0;padding:0;margin:0 0 12px;min-width:0} legend{font-weight:720;font-size:.93rem;margin-bottom:7px} .picks{display:flex;flex-wrap:wrap;gap:7px} .pill{display:flex;align-items:center;gap:6px;padding:6px 9px;background:#111923;border:1px solid var(--line);border-radius:8px;font-size:.88rem;cursor:pointer} .pill:has(input:checked){border-color:var(--gold);background:#302820;color:#ffe6c0} input[type=checkbox]{accent-color:var(--gold);width:16px;height:16px;margin:0;flex:none} .nav,.actions{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.nav{margin-top:16px;border-top:1px solid var(--line);padding-top:13px;justify-content:space-between} button,.button{border:1px solid var(--line);background:var(--raised);color:var(--text);border-radius:8px;padding:9px 12px;font:inherit;font-size:.88rem;font-weight:760;cursor:pointer;text-decoration:none;display:inline-block} button:hover:not(:disabled),.button:hover{border-color:var(--gold)} .primary{color:#261808;background:var(--gold);border-color:var(--gold)} button:disabled{opacity:.45;cursor:default} .status{min-height:1.45em;font-size:.85rem;color:var(--mint);margin:8px 0 0} .draft{margin-top:11px;display:flex;align-items:center;gap:7px;font-size:.8rem;color:var(--muted)} .summaryText{min-height:210px;font-family:ui-monospace,monospace!important;font-size:.86rem!important} .skip{position:absolute;left:8px;top:8px;transform:translateY(-150%);z-index:2;background:var(--bg);padding:8px}.skip:focus{transform:none} footer{border-top:1px solid var(--line);padding:17px 0;color:var(--muted);font-size:.85rem}.footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:7px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:13px 14px}.full{grid-column:1/-1} label.field{display:block;font-size:.91rem;font-weight:670} label.field span{display:block;margin-bottom:6px} input:not([type=checkbox]),select,textarea{display:block;width:100%;min-width:0;padding:.62rem .72rem;background:#0e1620;border:1px solid var(--line);border-radius:8px;color:var(--text);font:inherit;font-weight:400;line-height:1.35} input::placeholder,textarea::placeholder{color:#93a7b8} textarea{min-height:76px;resize:vertical} .minor{font-size:.81rem;color:var(--muted);font-weight:450} .desc{margin-bottom:15px} fieldset{border:0;padding:0;margin:0 0 12px;min-width:0} legend{font-weight:720;font-size:.93rem;margin-bottom:7px} .picks{display:flex;flex-wrap:wrap;gap:7px} .pill{display:flex;align-items:center;gap:6px;padding:6px 9px;background:#111923;border:1px solid var(--line);border-radius:8px;font-size:.88rem;cursor:pointer} .pill:has(input:checked){border-color:var(--gold);background:#302820;color:#ffe6c0} input[type=checkbox]{accent-color:var(--gold);width:16px;height:16px;margin:0;flex:none} .nav,.actions{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.nav{margin-top:16px;border-top:1px solid var(--line);padding-top:13px;justify-content:space-between} button,.button{border:1px solid var(--line);background:var(--raised);color:var(--text);border-radius:8px;padding:9px 12px;font:inherit;font-size:.88rem;font-weight:760;cursor:pointer;text-decoration:none;display:inline-block} button:hover:not(:disabled),.button:hover{border-color:var(--gold)} .primary{color:#261808;background:var(--gold);border-color:var(--gold)} button:disabled{opacity:.45;cursor:default} .status{min-height:1.45em;font-size:.85rem;color:var(--mint);margin:8px 0 0} .draft{margin-top:11px;display:flex;align-items:center;gap:7px;font-size:.8rem;color:var(--muted)} .skip{position:absolute;left:8px;top:8px;transform:translateY(-150%);z-index:2;background:var(--bg);padding:8px}.skip:focus{transform:none} footer{border-top:1px solid var(--line);padding:17px 0;color:var(--muted);font-size:.85rem}.footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:7px}
 @keyframes enter{from{opacity:.45;transform:translateY(8px)}to{opacity:1;transform:none}} @keyframes bar{from{transform:scaleX(.2)}to{transform:scaleX(1)}} @media(max-width:790px){.hero{grid-template-columns:1fr;padding-top:36px;gap:15px}.layout{grid-template-columns:1fr}.map{position:static}} @media(max-width:515px){.shell{width:calc(100% - 26px)}.panel{padding:15px}.grid{grid-template-columns:1fr}.flow button{padding:9px 4px}.flow button span{font-size:.59rem}.flow button strong{font-size:.71rem}.tag{font-size:.64rem}.brand{font-size:.72rem}.flowExplainer{min-height:76px}}
 
 .client-logo{display:block;width:auto;height:48px;max-width:min(43vw,215px);object-fit:contain;object-position:right}
@@ -41,8 +41,13 @@
 .campaign-sample p{margin:4px 0 0;color:var(--muted)}
 .campaign-sample.enter{animation:enter .24s ease both}
 .result-actions{margin:14px 0}
-.response-details{margin-top:16px}
-.response-details textarea{margin-top:8px}
+.answer-footer{margin-top:14px;border-top:1px solid var(--line);padding-top:12px}
+.answer-footer p{margin:0 0 8px}
+.answer-footer .actions{gap:10px}
+.answer-footer .fallback-copy{margin-top:8px}
+.referral-first{padding:12px 14px;border:1px solid #435667;border-radius:9px;background:#172530;margin:12px 0}
+.referral-first strong{display:block;color:#ffe1a9;margin-bottom:5px}
+.referral-first p{margin:0;color:var(--text)}
 @keyframes flow-in{from{opacity:.12;transform:translateY(-8px)}to{opacity:1;transform:none}}
 @keyframes flow-arrow{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
 @media(max-width:700px){.diagram-grid{grid-template-columns:1fr}.client-logo{height:38px}}
@@ -115,7 +120,6 @@
  .nav button{min-width:85px}
  .score-module,.campaign,.diagram-card{padding:13px}
  .route-row{grid-template-columns:minmax(64px,80px) minmax(0,1fr)}
- .response-details{padding-inline:11px}
  .privacy-note{overflow-wrap:anywhere}
 }
 
@@ -166,7 +170,7 @@
 <header><div class="shell top"><div class="brand"><span class="symbol" aria-hidden="true">A</span> AMBER AI SYSTEMS</div><img id="clientLogo" class="client-logo" alt="JJH Construction" hidden></div></header>
 <main class="shell">
 <section class="hero" aria-labelledby="hero-title">
-<div><span class="caps" id="prospectLabel">Business discovery questionnaire</span><h1 id="hero-title">Turn more inquiries into <span class="accent">signed work.</span></h1><p class="intro">See which channels bring inquiries, how AMBER would score them, and who follows up. Start with the marketing you already use and build a plan for adding qualified opportunities.</p><p class="privacy-note">Your information is confidential. If you email your answers to James Martinez at AMBER AI Systems, he will keep them confidential and will not share them with anyone else.</p></div>
+<div><span class="caps" id="prospectLabel">Business discovery questionnaire</span><h1 id="hero-title">Turn more inquiries into <span class="accent">signed work.</span></h1><p class="intro">See which channels bring inquiries, how AMBER would score them, and who follows up. Start with the marketing you already use and build a plan for adding qualified opportunities.</p><p class="privacy-note">Your information is confidential. James Martinez at AMBER AI Systems will not share your answers with anyone else.</p></div>
 <div class="hero-visual animated-border"><h2>One funnel for every channel</h2><p>Capture each inquiry, score it for project fit, and give it an owner and a due date.</p><div id="homepageChannels" class="service-ribbon" aria-label="Marketing channel examples"></div><details><summary>See a real-world example</summary><p class="example" id="example">A past customer recommends your business. The new prospect calls. Your team replies, qualifies the request, sends an estimate and follows up. If the work is won, you can see that it came from a referral.</p><p>AMBER can help capture the source, assign a callback, remind the team about an open estimate and research additional business prospects for approved outreach.</p></details></div>
 </section>
 <div class="flow" role="group" aria-label="Explore how revenue flows">
@@ -182,7 +186,7 @@
 <div id="steps"></div>
 <div class="nav"><button id="back" type="button" disabled>Back</button><button id="continue" class="primary" type="submit">Continue</button></div>
 <label class="draft"><input type="checkbox" id="remember"> Save this draft on this device only</label>
-<p class="status" id="status" role="status">You can review your answers and share your plan by email.</p>
+<p class="status" id="status" role="status">You can email your answers to James on the final step.</p>
 </form>
 </section>
 <aside class="panel map animated-border" aria-label="Current ecosystem preview">
@@ -325,25 +329,29 @@ questions.forEach((s,i)=>{
   actions.append(generate);sec.append(actions);
   sec.append(createUnifiedDashboard(),createScoreDemo());
   const campaign=el('section',{id:'campaign',className:'campaign animated-border',hidden:true});
-  const heading=el('h3',{id:'planHeading',textContent:'Inbound and outbound email follow-up',tabIndex:-1});
+  const heading=el('h3',{id:'planHeading',textContent:'Referral outreach and email follow-up',tabIndex:-1});
   campaign.append(heading);
   campaign.append(buildEmailLanes());
-  campaign.append(el('p',{textContent:'Email 1 offers a few options. Choose one below to preview how a verified click routes the lead and triggers a relevant second email.'}));
+  const firstEmail=el('div',{className:'referral-first'});
+  firstEmail.append(
+   el('strong',{textContent:'Email 1 — What kind of referrals could you offer?'}),
+   el('p',{textContent:'Hi, when someone asks you for a general contractor, what kind of introductions are you most likely to make? Choose the best fit below and we’ll follow up with the right project details and an easy way to make the introduction.'})
+  );
+  campaign.append(firstEmail,el('p',{textContent:'Choose a referral type to preview Email 2.'}));
   const choices=el('div',{className:'picks'});
-  choices.setAttribute('aria-label','Preview a first email selection');
+  choices.setAttribute('aria-label','Preview a referral follow-up');
   campaign.append(choices,el('div',{id:'emailPreview',className:'campaign-sample',role:'status'}));
   sec.append(campaign);
-  const response=el('details',{className:'response-details'});
-  response.append(el('summary',{textContent:'Review or share your answers'}),el('p',{className:'privacy-note',textContent:'Your information is confidential. If you email your answers to James Martinez at AMBER AI Systems, he will keep them confidential and will not share them with anyone else.'}));
-  const label=el('label',{className:'field',htmlFor:'summaryText'});
-  label.append(el('span',{textContent:'Response and plan summary'}));
-  const summary=el('textarea',{id:'summaryText',readOnly:true,className:'summaryText'});
-  label.append(summary);response.append(label);
-  const sharing=el('div',{className:'actions result-actions'});
-  sharing.append(button('Copy summary','copy'),button('Download summary','download'));
-  sharing.append(el('a',{id:'emailDraft',className:'button',textContent:'Open email draft'}));
-  response.append(sharing,el('p',{className:'minor',textContent:'Paste your summary into the draft or attach the downloaded file. Send it to '+recipient+' when you are ready.'}),button('Clear answers and draft','clear'));
-  sec.append(response);
+  const response=el('div',{className:'answer-footer'});
+  response.append(el('p',{className:'privacy-note',textContent:'Your information is confidential. James Martinez at AMBER AI Systems will not share your answers with anyone else.'}));
+  const sharing=el('div',{className:'actions'});
+  const copyAnswers=button('Copy my answers','copyAnswers');
+  copyAnswers.hidden=true;
+  sharing.append(el('a',{id:'emailDraft',className:'button',textContent:'Email my answers to James'}),copyAnswers);
+  const copyHint=el('p',{id:'copyHint',className:'minor',hidden:true,textContent:'Copy your answers, then paste them into the email draft.'});
+  const fallback=el('textarea',{id:'manualCopy',className:'fallback-copy',readOnly:true,hidden:true});
+  fallback.setAttribute('aria-label','Answers to copy');
+  response.append(sharing,copyHint,fallback);sec.append(response);
  }else{
   const g=el('div',{className:'grid'});s.inputs.forEach(q=>g.append(field(q)));sec.append(g);
  }
@@ -391,8 +399,8 @@ function buildEmailLanes(){
    'Remind the owner before the deadline, escalate overdue items and pause automated replies when a person takes over.'
   ]],
   ['Outbound email',[
-   'Build eligible prospect and partner lists. Personalize Email 1 with project, portfolio and referral options.',
-   'A verified selection updates the lead record and queues the relevant Email 2 once.',
+   'Email eligible partners and ask which kinds of contractor referrals they can offer.',
+   'A verified selection records the referral type and queues the matching Email 2 once.',
    'A reply creates a human follow-up task. Honor opt-outs and stop automation on replies or delivery failures.'
   ]]
  ];
@@ -408,14 +416,14 @@ function buildEmailLanes(){
  return lanes;
 }
 const emailChoices=[
- {label:'Plan a project',route:'New project inquiry',subject:'Let’s talk through your project',body:'Ask for the project type, location, budget range and target date. Offer a consultation once the team confirms fit.'},
- {label:'See relevant work',route:'Portfolio follow-up',subject:'Examples for the work you have in mind',body:'Share related project examples and invite the prospect to describe what they are planning.'},
- {label:'Make a referral or partner',route:'Referral or partner inquiry',subject:'Let’s connect on a referral or partnership',body:'Ask what work or introductions the partner sees and offer a short call to discuss how to work together.'}
+ {label:'Homeowner projects',route:'Residential referrals',subject:'A quick way to refer a homeowner to JJH',body:'Thanks for offering homeowner referrals. JJH is interested in custom homes, ADUs, additions and major remodels. What kind of work comes up most often for you, and in what area? If someone is interested, ask if they’re open to an email introduction.'},
+ {label:'Commercial opportunities',route:'Commercial referrals',subject:'What commercial work can JJH help with?',body:'Thanks for offering commercial referrals. What types of properties or tenant improvements do you run into? A rough project scope, location and timeline helps JJH assess fit. If the owner or property manager is interested, an email introduction is a good next step.'},
+ {label:'Trade or partner introductions',route:'Trade and referral partners',subject:'Let’s find the right fit for trade and partner referrals',body:'Thanks for offering partner introductions. Which trades, architects, designers or other partners do you work with, and what projects do you usually see? Tell us about the markets you cover so JJH can identify where referrals could go both ways.'}
 ];
 const scoringFactors=['Project/service fit','Budget fit','Start timing','Service area','Engagement'];
 const leadExamples=[
  {id:'inbound-fit',label:'Qualified inbound inquiry',points:[30,25,15,10,10],channel:'Inbound email from a website inquiry',owner:'Intake coordinator',due:'Within 1 business hour',action:'Acknowledge the inquiry, call to confirm scope and offer a consultation.',check:'Remind the owner before the deadline. Escalate overdue inquiries to the sales lead.'},
- {id:'outbound-click',label:'Outbound email selection',points:[25,10,5,10,15],channel:'Outbound email • verified portfolio selection',owner:'Outreach coordinator',due:'Same business day',action:'Queue the portfolio follow-up and ask for scope, timing and a budget range.',check:'Create a human task on reply. Stop the automated sequence when that task is assigned.'},
+ {id:'outbound-click',label:'Outbound email selection',points:[25,10,5,10,15],channel:'Outbound email • verified commercial referral selection',owner:'Outreach coordinator',due:'Same business day',action:'Queue the commercial referral follow-up and ask about property type, scope, location and timing.',check:'Create a human task on reply. Stop the automated sequence when that task is assigned.'},
  {id:'budget-gap',label:'Low-fit inquiry',points:[15,0,5,10,5],channel:'Inbound email with budget below the project minimum',owner:'Intake coordinator',due:'Next business day',action:'Confirm scope and budget. Route to nurture, referral or closed if it remains below the minimum.',check:'Record the reason and the next review date. Escalate if a promised response is overdue.'}
 ];
 function createScoreDemo(){
@@ -463,7 +471,6 @@ function renderLeadScore(){
  });
  route.append(list);
  by('scoreDetails').replaceChildren(sheet,route);
- if(generatedPlan)by('summaryText').value=exportText();
 }
 let generatedPlan=false;
 let selectedEmail=0;
@@ -782,7 +789,6 @@ function renderEmailPreview(index){
  requestAnimationFrame(()=>preview.classList.add('enter'));
  const choiceButtons=by('campaign').querySelectorAll('[data-email-choice]');
  choiceButtons.forEach((b,i)=>b.setAttribute('aria-pressed',String(i===index)));
- if(generatedPlan)by('summaryText').value=exportText();
 }
 const emailButtons=by('campaign').querySelector('.picks');
 emailChoices.forEach((choice,i)=>{
@@ -808,34 +814,43 @@ by('generate').addEventListener('click',()=>{
  by('proposedCard').scrollIntoView({block:'nearest'});
  announce('Your AMBER plan is ready.');
 });
-function exportText(){
- const s=['AMBER AI SYSTEMS | REVENUE DISCOVERY', 'Prospect: '+(val('company')||'Not provided'),''];
+function exportAnswers(){
+ const lines=['AMBER AI SYSTEMS | REVENUE DISCOVERY',''];
  questions.slice(0,lastStep).forEach((step,i)=>{
-  s.push((i+1)+'. '+step.title);
-  step.inputs.forEach(([k])=>{
-   const v=val(k),value=Array.isArray(v)?v.join(', '):v;
-   s.push(fields.get(k).label+': '+(value||'Not provided'));
-  });s.push('');
+  lines.push((i+1)+'. '+step.title);
+  step.inputs.forEach(([key])=>{
+   const answer=val(key);
+   const value=Array.isArray(answer)?answer.join(', '):answer;
+   if(value)lines.push(fields.get(key).label+': '+value);
+  });
+  lines.push('');
  });
- s.push('CURRENT REVENUE ECOSYSTEM');
- currentStages().forEach(([label,detail])=>s.push('- '+label+': '+detail));
- if(generatedPlan){
-  s.push('','PROPOSED AMBER AI REVENUE ECOSYSTEM');
-  proposedStages().forEach(([label,detail])=>s.push('- '+label+': '+detail));
-  s.push('','ONE AMBER MARKETING DASHBOARD',
-   'Use one workspace to review channel performance, follow-up tasks, leads, estimates, signed jobs and contract value by source.',
-   'The dashboard preview uses illustrative figures. Proposed attribution links signed jobs to the first recorded source.');
-  s.push('','LEAD SCORING AND FOLLOW-UP',
-   'Proposed score weights: project fit 30, budget 25, timing 15, service area 10, engagement 20.',
-   '75–100: priority follow-up. 50–74: qualify and follow up. 0–49: review or nurture.',
-   'Each lead gets one owner, a next action and a due time. Send reminders and escalate overdue tasks.',
-   'Inbound: acknowledge, score and assign. Outbound: send a tailored first email, queue a relevant second email after a verified selection, and hand replies to a person.');
-  s.push('','FIRST EMAIL AND FOLLOW-UP');
-  emailChoices.forEach(choice=>s.push('- '+choice.label+' → '+choice.route+' → '+choice.subject));
-  s.push('One follow-up per eligible lead and selection. Stop automation on replies, opt-outs or delivery failures.');
- }
- return s.join('\n');
+ return lines.join('\n');
 }
+function refreshAnswerEmail(){
+ const answers=exportAnswers();
+ const mailto='mailto:'+recipient+'?subject='+encodeURIComponent('Revenue discovery questionnaire');
+ const full=mailto+'&body='+encodeURIComponent('Hi James,\n\nHere are my answers.\n\n'+answers);
+ const long=full.length>1800;
+ by('emailDraft').href=long?mailto+'&body='+encodeURIComponent('Hi James,\n\nHere are my answers.\n\n[Paste your copied answers here.]'):full;
+ by('copyAnswers').hidden=!long;
+ by('copyHint').hidden=!long;
+ by('manualCopy').hidden=true;
+}
+by('copyAnswers').addEventListener('click',async()=>{
+ const answers=exportAnswers();
+ try{
+  await navigator.clipboard.writeText(answers);
+  announce('Answers copied. Paste them into the email draft.');
+ }catch{
+  const fallback=by('manualCopy');
+  fallback.value=answers;
+  fallback.hidden=false;
+  fallback.focus();
+  fallback.select();
+  announce('Use your device’s Copy command, then paste your answers into the email draft.');
+ }
+});
 function show(n,focus=true){
  current=n;
  panels.forEach((p,i)=>{p.hidden=i!==n;p.classList.toggle('enter',i===n);});
@@ -847,8 +862,7 @@ function show(n,focus=true){
  if(n===lastStep){
   renderCurrentDiagram();
   if(generatedPlan){renderProposedDiagram();renderUnifiedDashboard();}
-  by('summaryText').value=exportText();
-  by('emailDraft').href='mailto:'+recipient+'?subject='+encodeURIComponent('Revenue discovery questionnaire')+'&body='+encodeURIComponent('Hi James,\n\nHere are my revenue discovery answers.\n\n[Paste the copied answers here or attach the downloaded file.]\n');
+  refreshAnswerEmail();
  }
  if(focus){panels[n].firstElementChild.focus({preventScroll:true});by('questionnaire').scrollIntoView({block:'start',behavior:'auto'});}
 }
@@ -857,8 +871,8 @@ document.querySelectorAll('[data-flow]').forEach(b=>b.addEventListener('click',(
  by('flowExplainer').textContent=flow[Number(b.dataset.flow)];
 }));
 by('flowExplainer').textContent=flow[0];
-form.addEventListener('input',e=>{if(e.target.id==='remember'||e.target.id==='summaryText')return;map();if(by('remember').checked&&!save()){by('remember').checked=false;announce('This browser could not save a local draft. You can still download your answers.');}});
-by('remember').addEventListener('change',()=>{if(save())announce(by('remember').checked?'Draft saved on this device only.':'Saved draft removed. Your current answers remain on this page.');else{by('remember').checked=false;announce('This browser does not allow draft storage. You can still download your answers.');}});
+form.addEventListener('input',e=>{if(e.target.id==='remember'||e.target.id==='manualCopy')return;map();if(by('remember').checked&&!save()){by('remember').checked=false;announce('This browser could not save a local draft. You can still email your answers.');}});
+by('remember').addEventListener('change',()=>{if(save())announce(by('remember').checked?'Draft saved on this device only.':'Saved draft removed. Your current answers remain on this page.');else{by('remember').checked=false;announce('This browser does not allow draft storage. You can still email your answers.');}});
 form.addEventListener('submit',e=>{
  e.preventDefault();
  if(current===lastStep)return;
@@ -867,32 +881,6 @@ form.addEventListener('submit',e=>{
  show(current+1);
 });
 by('back').addEventListener('click',()=>{ if(current>0)show(current-1);});
-by('copy').addEventListener('click',async()=>{
- try{await navigator.clipboard.writeText(exportText());announce('Answers copied. Paste them into your email to James.');}
- catch{by('summaryText').focus();by('summaryText').select();announce('Answers selected. Use your device’s Copy command, or download the answer file.');}
-});
-by('download').addEventListener('click',()=>{
- const blob=new Blob([exportText()],{type:'text/plain;charset=utf-8'});
- const url=URL.createObjectURL(blob);const a=el('a',{href:url,download:'AMBER-Revenue-Discovery-Answers.txt'});D.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),2000);announce('Answer file downloaded. Attach it to your email draft.');
-});
-by('clear').addEventListener('click',()=>{
- if(!window.confirm('Clear all answers on this page and remove any draft saved on this device?'))return;
- form.reset();fields.forEach(f=>f.controls.forEach(c=>{if(c.type==='checkbox')c.checked=c.defaultChecked;else c.value='';}));
- by('remember').checked=false;
- const removed=save();
- if(profile)by('company').value=profile.company;
- generatedPlan=false;
- selectedEmail=0;
- by('proposedCard').hidden=true;
- by('campaign').hidden=true;
- by('leadScoreDemo').hidden=true;
- by('unifiedDashboard').hidden=true;
- dashboardFilter='';
- by('leadExample').value='inbound-fit';
- by('generate').textContent='Generate my AMBER revenue plan';
- by('generate').setAttribute('aria-expanded','false');
- map();show(0);announce(removed?'Answers cleared.':'Answers cleared on this page. Your browser did not let us remove a saved draft.');
-});
 load();map();show(0,false);
 </script>
 </body>
