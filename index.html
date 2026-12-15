@@ -118,6 +118,46 @@
  .response-details{padding-inline:11px}
  .privacy-note{overflow-wrap:anywhere}
 }
+
+.revenue-ui{--edge-fill:#111d27;border-radius:16px;margin-top:20px;padding:18px}
+.rev-heading{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.rev-heading h3{font-size:clamp(1.25rem,2.6vw,1.68rem);margin-bottom:5px}
+.rev-heading p{font-size:.89rem;color:var(--muted);margin:0}
+.rev-sample{border:1px solid #82663e;background:#32291d;color:#ffdb9d;border-radius:8px;padding:5px 9px;font-weight:750;font-size:.78rem}
+.rev-workspace{display:grid;grid-template-columns:minmax(165px,1fr) minmax(0,4fr);gap:14px}
+.rev-sidebar,.rev-card,.rev-metric{background:#101a24;border:1px solid #3a4d60;border-radius:10px;padding:12px;min-width:0}
+.rev-sidebar h4,.rev-card h4{margin:0 0 7px;font-size:.98rem}
+.rev-sidebar p,.rev-card p{font-size:.81rem;color:var(--muted);margin:0 0 10px}
+.rev-channel{width:100%;margin:0 0 5px;text-align:left;display:flex;align-items:center;gap:7px;padding:6px 8px;font-size:.79rem}
+.rev-channel[aria-pressed=true]{border-color:#72d8de;background:#203642;color:#dcfcff}
+.rev-channel .service-icon,.rev-table .service-icon{width:19px;height:19px;flex-basis:19px}
+.rev-channel .service-icon img,.rev-table .service-icon img{width:13px;height:13px}
+.rev-main{min-width:0}
+.rev-filter-title{font-weight:740;color:#9ee8ec;margin:0 0 9px;font-size:.88rem}
+.rev-metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-bottom:11px}
+.rev-metric span,.rev-metric small{display:block;color:var(--muted);font-size:.77rem}
+.rev-metric strong{display:block;line-height:1.35;font-size:clamp(1.11rem,2.4vw,1.63rem);color:#ffe0a6;overflow-wrap:anywhere}
+.rev-metric:nth-child(4) strong{color:var(--mint)}
+.rev-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:10px}
+.rev-bar{display:grid;grid-template-columns:105px 1fr 38px;gap:7px;align-items:center;margin:8px 0;font-size:.79rem}
+.rev-bar-track{height:8px;border-radius:99px;background:#283947;overflow:hidden}
+.rev-bar-value{height:100%;background:linear-gradient(90deg,#53a1cb,#82e0bb);border-radius:99px;min-width:0;transition:width .45s ease}
+.rev-bar strong{text-align:right;color:#d1ffef;font-variant-numeric:tabular-nums}
+.rev-task{border-left:2px solid #ffbd6a;padding-left:8px;margin:8px 0}
+.rev-task strong,.rev-task span{display:block;font-size:.81rem}
+.rev-task span{color:var(--muted)}
+.rev-attribution{margin-top:10px}
+.rev-table{width:100%;border-collapse:collapse;font-size:.79rem}
+.rev-table th,.rev-table td{padding:6px 5px;border-top:1px solid #303f50;text-align:right;vertical-align:middle}
+.rev-table th:first-child,.rev-table td:first-child{text-align:left}
+.rev-source{display:flex;align-items:center;gap:6px}
+.rev-task-empty{color:var(--muted)}
+.rev-disclaimer{font-size:.79rem;color:var(--muted);margin:12px 0 0}
+.rev-export{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-top:10px}
+.rev-export p{font-size:.79rem;color:var(--muted);margin:0}
+@media(max-width:850px){.rev-workspace{grid-template-columns:1fr}.rev-channel-list{display:flex;gap:5px;flex-wrap:wrap}.rev-channel{width:auto;margin:0}}
+@media(max-width:610px){.revenue-ui{padding:12px}.rev-metrics{grid-template-columns:1fr 1fr}.rev-grid{grid-template-columns:1fr}.rev-table th,.rev-table td{padding:5px 3px;font-size:.72rem}.rev-table .service-icon{display:none}.rev-source span{overflow-wrap:anywhere}.rev-bar{grid-template-columns:93px 1fr 28px}}
+
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
@@ -176,6 +216,12 @@ const servicesWithLogo={
  'Facebook organic':['facebook','#99c5ff'],
  'Instagram organic':['instagram','#ffb3d8'],
  'Meta paid ads':['meta','#a8caff'],
+ 'Facebook Ads':['facebook','#99c5ff'],
+ 'Instagram Ads':['instagram','#ffb3d8'],
+ 'YouTube Ads':['youtube','#ffabab'],
+ 'TikTok Ads':['tiktok','#bbf0ec'],
+ 'AMBER inbound email':['gmail','#ffd2bc'],
+ 'AMBER outbound email':['gmail','#ffd2bc'],
  'YouTube':['youtube','#ffabab'],
  'TikTok':['tiktok','#bbf0ec'],
  'Yelp':['yelp','#ffabab'],
@@ -192,7 +238,7 @@ const questions=[
  {title:'Tell us about your business',desc:'Start with your business contact details and the work you want customers to find.',inputs:[
  ['company','Business name','text','',true],['contact','Your name','text','',true],['email','Business email','email','name@company.com',true],['phone','Business phone','tel','(555) 012-3456'],['services','Main services','text','Example: custom homes, additions, remodels']]},
  {title:'What marketing and tools do you use?',desc:'Check what you use today. Include referrals and offline marketing.',inputs:[
- ['sources','Marketing and lead sources','chips',['Word of mouth / referrals','Business or trade partners','Website / organic search','Google Business Profile / Maps','Google Ads','Facebook organic','Instagram organic','Meta paid ads','Email marketing','YouTube','TikTok','Yelp','Nextdoor','Mailchimp','Directories / marketplaces','Events, signs or print','Direct outreach','Repeat customers','Other / not sure']],
+ ['sources','Marketing and lead sources','chips',['Word of mouth / referrals','Business or trade partners','Website / organic search','Google Business Profile / Maps','Google Ads','Facebook organic','Instagram organic','Meta paid ads','Facebook Ads','Instagram Ads','Email marketing','YouTube','YouTube Ads','TikTok','TikTok Ads','Yelp','Nextdoor','Mailchimp','Directories / marketplaces','Events, signs or print','Direct outreach','Repeat customers','Other / not sure']],
  ['toolsUsed','Tools your team uses','chips',['CRM / lead tracking','Spreadsheet / manual list',quickBooksConstruction,'Estimating software','Scheduling / calendar','Business phone system','Shared inbox','Email campaign software','Website forms','Other / not sure']] ]},
  {title:'What happens after someone reaches out?',desc:'Tell us how requests reach the team, who responds and how you follow up.',inputs:[
  ['intake','Where do inquiries land?','chips',['Main phone','Office email','Inbound marketing email or campaign replies','Website form','Social messages','Google or Meta lead forms','In person / partner introduction','Other / not sure']],
@@ -237,7 +283,7 @@ function addServiceBadge(parent,label,fallback=''){
 }
 [
  'Google Business Profile / Maps','Google Ads','Facebook organic','Instagram organic',
- 'Meta paid ads','Email marketing','YouTube','TikTok','Yelp','Nextdoor'
+ 'Facebook Ads','Instagram Ads','Email marketing','YouTube','TikTok','Yelp','Nextdoor'
 ].forEach(label=>addServiceBadge(by('homepageChannels'),label));
 function field(q){
  const [key,label,kind,options,required]=q;let node,controls;
@@ -267,17 +313,17 @@ questions.forEach((s,i)=>{
  if(i===lastStep){
   const diagrams=el('div',{className:'diagram-grid'});
   const currentCard=el('section',{className:'diagram-card animated-border'});
-  currentCard.append(el('h3',{textContent:'How you win work today'}),el('ol',{id:'currentDiagram',className:'funnel'}));
+  currentCard.append(el('h3',{textContent:'How you win work today'}),el('div',{id:'currentChannels',className:'service-ribbon'}),el('ol',{id:'currentDiagram',className:'funnel'}));
   const proposal=el('section',{className:'diagram-card proposal animated-border',id:'proposedCard',hidden:true});
   proposal.append(el('h3',{id:'proposedHeading',textContent:'Proposed AMBER AI funnel',tabIndex:-1}),el('div',{id:'proposedChannels',className:'service-ribbon'}),el('ol',{id:'proposedDiagram',className:'funnel'}));
   diagrams.append(currentCard,proposal);sec.append(diagrams);
   const actions=el('div',{className:'actions result-actions'});
   const generate=button('Generate my AMBER revenue plan','generate');
   generate.className='primary';
-  generate.setAttribute('aria-controls','proposedCard leadScoreDemo campaign');
+  generate.setAttribute('aria-controls','proposedCard unifiedDashboard leadScoreDemo campaign');
   generate.setAttribute('aria-expanded','false');
   actions.append(generate);sec.append(actions);
-  sec.append(createScoreDemo());
+  sec.append(createUnifiedDashboard(),createScoreDemo());
   const campaign=el('section',{id:'campaign',className:'campaign animated-border',hidden:true});
   const heading=el('h3',{id:'planHeading',textContent:'Inbound and outbound email follow-up',tabIndex:-1});
   campaign.append(heading);
@@ -451,10 +497,23 @@ function proposedStages(){
    : 'Track consultations, estimates and wins by source. Use the results to increase outreach where qualified leads turn into jobs.']
  ];
 }
+function selectedChannels(){
+ return val('sources').filter(label=>label!=='Other / not sure');
+}
+function renderChannelBadges(target,labels){
+ target.replaceChildren();
+ if(labels.length===0){
+  target.append(el('p',{textContent:'Select the channels you use to map them here.'}));
+  return;
+ }
+ labels.forEach(label=>addServiceBadge(target,label,'•'));
+}
+function renderCurrentDiagram(){
+ renderChannelBadges(by('currentChannels'),selectedChannels());
+ renderDiagram('currentDiagram',currentStages());
+}
 function renderProposedDiagram(){
- const labels=[...new Set([...val('sources'),...val('intake')])].filter(label=>servicesWithLogo[label]);
- by('proposedChannels').replaceChildren();
- labels.forEach(label=>addServiceBadge(by('proposedChannels'),label));
+ renderChannelBadges(by('proposedChannels'),[...selectedChannels(),'AMBER inbound email','AMBER outbound email']);
  renderDiagram('proposedDiagram',proposedStages());
 }
 function renderDiagram(id,stages){
@@ -469,6 +528,247 @@ function renderDiagram(id,stages){
  container.classList.remove('is-animated');
  requestAnimationFrame(()=>container.classList.add('is-animated'));
 }
+const dashboardMetricKeys=['leads','qualified','estimates','signed','value'];
+const dashboardCurrency=new Intl.NumberFormat('en-US',{style:'currency',currency:'USD',maximumFractionDigits:0});
+let dashboardFilter='';
+let dashboardView=null;
+
+function createUnifiedDashboard(){
+ const dashboard=el('section',{id:'unifiedDashboard',className:'revenue-ui animated-border',hidden:true});
+ dashboard.setAttribute('aria-labelledby','dashboard-title');
+ const heading=el('div',{className:'rev-heading'});
+ const text=el('div');
+ text.append(
+  el('h3',{id:'dashboard-title',textContent:'One AMBER marketing dashboard'}),
+  el('p',{textContent:'Review channel results, follow-up tasks and signed contract value in one workspace.'})
+ );
+ heading.append(text,el('span',{className:'rev-sample',textContent:'Illustrative data'}));
+ const workspace=el('div',{className:'rev-workspace'});
+ const sidebar=el('aside',{className:'rev-sidebar'});
+ sidebar.append(
+  el('h4',{textContent:'Marketing channels'}),
+  el('p',{textContent:'Select a channel to review its results.'}),
+  el('div',{id:'dashboardChannels',className:'rev-channel-list'})
+ );
+ const main=el('div',{id:'dashboardResults',className:'rev-main'});
+ main.setAttribute('aria-live','polite');
+ workspace.append(sidebar,main);
+ const exportRow=el('div',{className:'rev-export'});
+ const download=button('Download dashboard image','dashboardImage');
+ download.addEventListener('click',downloadDashboardImage);
+ exportRow.append(el('p',{textContent:'Sample 30-day report. Contract value is attributed to the first recorded source.'}),download);
+ dashboard.append(heading,workspace,exportRow);
+ return dashboard;
+}
+
+function dashboardChannels(){
+ const selected=selectedChannels();
+ const base=selected.length ? selected : ['Word of mouth / referrals','Google Ads','Facebook Ads','Instagram Ads'];
+ const normalized=base.flatMap(label=>label==='Meta paid ads' ? ['Facebook Ads','Instagram Ads'] : [label]);
+ return [...new Set([...normalized,'AMBER inbound email','AMBER outbound email'])];
+}
+
+function illustrativeChannel(label){
+ const known={
+  'Word of mouth / referrals':[18,12,7,3,245000],
+  'Website / organic search':[16,8,4,1,78000],
+  'Google Business Profile / Maps':[14,8,5,2,152000],
+  'Google Ads':[26,13,7,2,182000],
+  'Facebook organic':[12,5,2,1,53000],
+  'Instagram organic':[10,4,2,0,0],
+  'Facebook Ads':[23,10,5,1,68000],
+  'Instagram Ads':[17,7,3,1,75000],
+  'AMBER inbound email':[18,11,6,2,164000],
+  'AMBER outbound email':[22,9,4,1,92000]
+ };
+ const values=known[label]||[10,4,2,1,48000];
+ return {label,...Object.fromEntries(dashboardMetricKeys.map((key,index)=>[key,values[index]]))};
+}
+
+function dashboardTotals(rows){
+ return Object.fromEntries(dashboardMetricKeys.map(key=>[key,rows.reduce((sum,row)=>sum+row[key],0)]));
+}
+
+function renderUnifiedDashboard(){
+ const channels=dashboardChannels();
+ if(!channels.includes(dashboardFilter))dashboardFilter='';
+ const available=channels.map(illustrativeChannel);
+ const rows=dashboardFilter ? available.filter(row=>row.label===dashboardFilter) : available;
+ const totals=dashboardTotals(rows);
+ dashboardView={rows,totals,label:dashboardFilter||'All marketing channels'};
+ const filters=by('dashboardChannels');
+ filters.replaceChildren();
+ ['',...channels].forEach((channel,index)=>{
+  const option=button(channel||'All channels','dash-channel-'+index);
+  option.className='rev-channel';
+  option.setAttribute('aria-pressed',String(channel===dashboardFilter));
+  const icon=serviceIcon(channel,channel?'•':'Σ');
+  option.replaceChildren(icon,el('span',{textContent:channel||'All channels'}));
+  option.addEventListener('click',()=>{
+   dashboardFilter=channel;
+   renderUnifiedDashboard();
+   by('dash-channel-'+index).focus({preventScroll:true});
+  });
+  filters.append(option);
+ });
+ const results=by('dashboardResults');
+ const metrics=el('div',{className:'rev-metrics'});
+ [
+  ['New leads',totals.leads],
+  ['Qualified',totals.qualified],
+  ['Signed jobs',totals.signed],
+  ['Contract value',dashboardCurrency.format(totals.value)]
+ ].forEach(([label,value])=>{
+  const metric=el('div',{className:'rev-metric'});
+  metric.append(el('span',{textContent:label}),el('strong',{textContent:String(value)}));
+  metrics.append(metric);
+ });
+ const grid=el('div',{className:'rev-grid'});
+ grid.append(dashboardPipeline(totals),dashboardFollowUp(rows));
+ results.replaceChildren(el('p',{className:'rev-filter-title',textContent:dashboardView.label+' · Sample 30-day report'}),metrics,grid,dashboardAttribution(rows));
+}
+
+function dashboardPipeline(totals){
+ const panel=el('section',{className:'rev-card'});
+ panel.append(el('h4',{textContent:'From lead to signed job'}));
+ [
+  ['New leads',totals.leads],['Qualified',totals.qualified],['Estimates sent',totals.estimates],['Signed jobs',totals.signed]
+ ].forEach(([label,value])=>{
+  const row=el('div',{className:'rev-bar'});
+  const track=el('div',{className:'rev-bar-track'});
+  track.setAttribute('aria-hidden','true');
+  const bar=el('div',{className:'rev-bar-value'});
+  bar.style.width=(totals.leads ? value/totals.leads*100 : 0)+'%';
+  track.append(bar);
+  row.append(el('span',{textContent:label}),track,el('strong',{textContent:String(value)}));
+  panel.append(row);
+ });
+ return panel;
+}
+
+function dashboardFollowUp(rows){
+ const panel=el('section',{className:'rev-card'});
+ panel.append(el('h4',{textContent:'Follow-up queue'}),el('p',{textContent:'Sample tasks with an owner and due time'}));
+ const open=rows.find(row=>row.qualified>row.signed);
+ const estimate=rows.find(row=>row.estimates>row.signed);
+ if(open){
+  const task=el('div',{className:'rev-task'});
+  task.append(el('strong',{textContent:'Confirm project and budget'}),
+   el('span',{textContent:open.label+' · Intake coordinator · Due today'}));
+  panel.append(task);
+ }
+ if(estimate){
+  const task=el('div',{className:'rev-task'});
+  task.append(el('strong',{textContent:'Follow up on an open estimate'}),
+   el('span',{textContent:estimate.label+' · Assigned estimator · Due tomorrow'}));
+  panel.append(task);
+ }
+ return panel;
+}
+
+function dashboardAttribution(rows){
+ const panel=el('section',{className:'rev-card rev-attribution'});
+ panel.append(el('h4',{textContent:'Signed work by marketing source'}));
+ const table=el('table',{className:'rev-table'});
+ const head=el('thead');
+ const header=el('tr');
+ ['Source','Leads','Estimates','Jobs','Contract value'].forEach(title=>{
+  const cell=el('th',{scope:'col',textContent:title});
+  header.append(cell);
+ });
+ head.append(header);
+ const body=el('tbody');
+ rows.forEach(row=>{
+  const tr=el('tr');
+  const channel=el('th',{scope:'row'});
+  const label=el('span',{className:'rev-source'});
+  label.append(serviceIcon(row.label,'•'),el('span',{textContent:row.label}));
+  channel.append(label);
+  tr.append(channel);
+  [row.leads,row.estimates,row.signed,dashboardCurrency.format(row.value)].forEach(value=>tr.append(el('td',{textContent:String(value)})));
+  body.append(tr);
+ });
+ table.append(head,body);
+ panel.append(table);
+ return panel;
+}
+
+async function downloadDashboardImage(){
+ if(!dashboardView)return;
+ const {rows,totals,label}=dashboardView;
+ const canvas=document.createElement('canvas');
+ canvas.width=1280;
+ canvas.height=550+rows.length*42;
+ const context=canvas.getContext('2d');
+ if(!context){announce('This browser could not create the dashboard image.');return;}
+ const colors={base:'#101a24',panel:'#142331',line:'#3a566b',ink:'#eff6fc',muted:'#a7bbcd',gold:'#ffd693',mint:'#91e4b8'};
+ const pad=35;
+ function write(text,x,y,size,color=colors.ink,bold=false){
+  context.font=(bold?'700 ':'400 ')+size+'px system-ui, sans-serif';
+  context.fillStyle=color;
+  context.fillText(String(text),x,y);
+ }
+ function rectangle(x,y,w,h,fill){
+  context.fillStyle=fill;
+  context.fillRect(x,y,w,h);
+ }
+ rectangle(0,0,canvas.width,canvas.height,colors.base);
+ rectangle(0,0,canvas.width,5,colors.mint);
+ write('AMBER AI SYSTEMS   /   MARKETING DASHBOARD',pad,42,18,colors.gold,true);
+ write((profile?profile.company:val('company')||'Revenue overview')+'  /  '+label,pad,84,30,colors.ink,true);
+ write('Illustrative 30-day report • Contract value attributed to the first recorded marketing source',pad,111,17,colors.muted);
+ const cards=[['New leads',totals.leads],['Qualified',totals.qualified],['Signed jobs',totals.signed],['Contract value',dashboardCurrency.format(totals.value)]];
+ cards.forEach(([title,value],i)=>{
+  const x=pad+i*305;
+  rectangle(x,139,290,85,colors.panel);
+  write(title,x+15,165,17,colors.muted);
+  write(value,x+15,204,32,i===3?colors.mint:colors.gold,true);
+ });
+ const stageValues=[['Leads',totals.leads],['Qualified',totals.qualified],['Estimates',totals.estimates],['Signed jobs',totals.signed]];
+ write('FROM LEAD TO SIGNED JOB',pad,265,19,colors.gold,true);
+ stageValues.forEach(([stage,value],i)=>{
+  const y=296+i*32;
+  write(stage,pad,y,17,colors.ink);
+  rectangle(pad+120,y-12,440,9,colors.line);
+  rectangle(pad+120,y-12,totals.leads?440*value/totals.leads:0,9,colors.mint);
+  write(value,pad+580,y,17,colors.ink,true);
+ });
+ write('FOLLOW-UP WORKFLOW',700,265,19,colors.gold,true);
+ write('New inquiry → Owner and response deadline',700,303,17);
+ write('Open estimate → Task and next contact date',700,333,17);
+ write('Overdue task → Reminder and escalation',700,363,17);
+ write('SIGNED WORK BY MARKETING SOURCE',pad,439,19,colors.gold,true);
+ write('Source',pad,477,16,colors.muted);write('Leads',555,477,16,colors.muted);
+ write('Estimates',696,477,16,colors.muted);write('Jobs',850,477,16,colors.muted);
+ write('Contract value',995,477,16,colors.muted);
+ const images=await Promise.all(rows.map(async row=>{
+  const brand=servicesWithLogo[row.label];
+  if(!brand)return null;
+  const img=new Image();
+  img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(brandAssets[brand[0]]);
+  try{await img.decode();return {img,color:brand[1]};}catch{return null;}
+ }));
+ rows.forEach((row,i)=>{
+  const y=506+i*42;
+  rectangle(pad,y-18,1210,1,colors.line);
+  const brand=images[i];
+  if(brand){rectangle(pad,y-8,20,20,brand.color);context.drawImage(brand.img,pad+3,y-5,14,14);}
+  write(row.label,pad+29,y+9,17,colors.ink,true);
+  write(row.leads,555,y+9,17);
+  write(row.estimates,696,y+9,17);
+  write(row.signed,850,y+9,17);
+  write(dashboardCurrency.format(row.value),995,y+9,17,colors.mint,true);
+ });
+ canvas.toBlob(blob=>{
+  if(!blob){announce('This browser could not create the dashboard image.');return;}
+  const url=URL.createObjectURL(blob);
+  const link=el('a',{href:url,download:'AMBER-Revenue-Dashboard-Preview.png'});
+  D.body.append(link);link.click();link.remove();
+  setTimeout(()=>URL.revokeObjectURL(url),2000);
+  announce('Dashboard preview image downloaded.');
+ },'image/png');
+}
+
 function renderEmailPreview(index){
  selectedEmail=index;
  const choice=emailChoices[index];
@@ -497,9 +797,11 @@ by('generate').addEventListener('click',()=>{
  by('proposedCard').hidden=false;
  by('campaign').hidden=false;
  by('leadScoreDemo').hidden=false;
+ by('unifiedDashboard').hidden=false;
  by('generate').textContent='Refresh my AMBER plan';
  by('generate').setAttribute('aria-expanded','true');
  renderProposedDiagram();
+ renderUnifiedDashboard();
  renderLeadScore();
  renderEmailPreview(selectedEmail);
  by('proposedHeading').focus({preventScroll:true});
@@ -520,6 +822,9 @@ function exportText(){
  if(generatedPlan){
   s.push('','PROPOSED AMBER AI REVENUE ECOSYSTEM');
   proposedStages().forEach(([label,detail])=>s.push('- '+label+': '+detail));
+  s.push('','ONE AMBER MARKETING DASHBOARD',
+   'Use one workspace to review channel performance, follow-up tasks, leads, estimates, signed jobs and contract value by source.',
+   'The dashboard preview uses illustrative figures. Proposed attribution links signed jobs to the first recorded source.');
   s.push('','LEAD SCORING AND FOLLOW-UP',
    'Proposed score weights: project fit 30, budget 25, timing 15, service area 10, engagement 20.',
    '75–100: priority follow-up. 50–74: qualify and follow up. 0–49: review or nurture.',
@@ -540,8 +845,8 @@ function show(n,focus=true){
  by('continue').textContent=n===lastStep-1?'See my current ecosystem':'Continue';
  by('questionnaire').parentElement.classList.toggle('results-layout',n===lastStep);
  if(n===lastStep){
-  renderDiagram('currentDiagram',currentStages());
-  if(generatedPlan)renderProposedDiagram();
+  renderCurrentDiagram();
+  if(generatedPlan){renderProposedDiagram();renderUnifiedDashboard();}
   by('summaryText').value=exportText();
   by('emailDraft').href='mailto:'+recipient+'?subject='+encodeURIComponent('Revenue discovery questionnaire')+'&body='+encodeURIComponent('Hi James,\n\nHere are my revenue discovery answers.\n\n[Paste the copied answers here or attach the downloaded file.]\n');
  }
@@ -581,6 +886,8 @@ by('clear').addEventListener('click',()=>{
  by('proposedCard').hidden=true;
  by('campaign').hidden=true;
  by('leadScoreDemo').hidden=true;
+ by('unifiedDashboard').hidden=true;
+ dashboardFilter='';
  by('leadExample').value='inbound-fit';
  by('generate').textContent='Generate my AMBER revenue plan';
  by('generate').setAttribute('aria-expanded','false');
