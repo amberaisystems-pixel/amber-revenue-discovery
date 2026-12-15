@@ -101,6 +101,23 @@
 .campaign.animated-border{--edge-fill:#101923}
 @media(max-width:700px){.score-grid,.lane-grid{grid-template-columns:1fr}}
 
+.privacy-note{font-size:.88rem;color:#c8d9e5;border-left:2px solid var(--mint);margin:13px 0 0;padding-left:11px;max-width:68ch}
+
+@media(max-width:515px){
+ .hero{padding-top:28px}
+ .hero-visual{padding:14px}
+ .service-badge{font-size:.78rem}
+ label.field input:not([type=checkbox]),label.field select,label.field textarea{font-size:16px}
+ button,.button,.pill,.flow button{min-height:44px}
+ .flow{grid-template-columns:repeat(5,minmax(0,1fr))}
+ .flow button{padding-inline:3px}
+ .flow button strong{overflow-wrap:anywhere}
+ .nav button{min-width:85px}
+ .score-module,.campaign,.diagram-card{padding:13px}
+ .route-row{grid-template-columns:minmax(64px,80px) minmax(0,1fr)}
+ .response-details{padding-inline:11px}
+ .privacy-note{overflow-wrap:anywhere}
+}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
@@ -109,7 +126,7 @@
 <header><div class="shell top"><div class="brand"><span class="symbol" aria-hidden="true">A</span> AMBER AI SYSTEMS</div><img id="clientLogo" class="client-logo" alt="JJH Construction" hidden></div></header>
 <main class="shell">
 <section class="hero" aria-labelledby="hero-title">
-<div><span class="caps" id="prospectLabel">Business discovery questionnaire</span><h1 id="hero-title">Turn more inquiries into <span class="accent">signed work.</span></h1><p class="intro">See which channels bring inquiries, how AMBER would score them, and who follows up. Start with the marketing you already use and build a plan for adding qualified opportunities.</p></div>
+<div><span class="caps" id="prospectLabel">Business discovery questionnaire</span><h1 id="hero-title">Turn more inquiries into <span class="accent">signed work.</span></h1><p class="intro">See which channels bring inquiries, how AMBER would score them, and who follows up. Start with the marketing you already use and build a plan for adding qualified opportunities.</p><p class="privacy-note">Your information is confidential. If you email your answers to James Martinez at AMBER AI Systems, he will keep them confidential and will not share them with anyone else.</p></div>
 <div class="hero-visual animated-border"><h2>One funnel for every channel</h2><p>Capture each inquiry, score it for project fit, and give it an owner and a due date.</p><div id="homepageChannels" class="service-ribbon" aria-label="Marketing channel examples"></div><details><summary>See a real-world example</summary><p class="example" id="example">A past customer recommends your business. The new prospect calls. Your team replies, qualifies the request, sends an estimate and follows up. If the work is won, you can see that it came from a referral.</p><p>AMBER can help capture the source, assign a callback, remind the team about an open estimate and research additional business prospects for approved outreach.</p></details></div>
 </section>
 <div class="flow" role="group" aria-label="Explore how revenue flows">
@@ -271,7 +288,7 @@ questions.forEach((s,i)=>{
   campaign.append(choices,el('div',{id:'emailPreview',className:'campaign-sample',role:'status'}));
   sec.append(campaign);
   const response=el('details',{className:'response-details'});
-  response.append(el('summary',{textContent:'Review or share your answers'}));
+  response.append(el('summary',{textContent:'Review or share your answers'}),el('p',{className:'privacy-note',textContent:'Your information is confidential. If you email your answers to James Martinez at AMBER AI Systems, he will keep them confidential and will not share them with anyone else.'}));
   const label=el('label',{className:'field',htmlFor:'summaryText'});
   label.append(el('span',{textContent:'Response and plan summary'}));
   const summary=el('textarea',{id:'summaryText',readOnly:true,className:'summaryText'});
