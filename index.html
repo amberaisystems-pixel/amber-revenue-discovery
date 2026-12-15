@@ -96,12 +96,13 @@ const flow=[
  'You record proposals, estimates, signed jobs and losses so you can trace the results.',
  'You see what generates good-fit work, tighten follow-up and decide where to invest next.'
 ];
+const quickBooksConstruction='Construction software integrated with QuickBooks';
 const questions=[
  {title:'Tell us about your business',desc:'Start with your business contact details and the work you want customers to find.',inputs:[
  ['company','Business name','text','',true],['contact','Your name','text','',true],['email','Business email','email','name@company.com',true],['phone','Business phone','tel','(555) 012-3456'],['services','Main services','text','Example: custom homes, additions, remodels']]},
  {title:'What marketing and tools do you use?',desc:'Check what you use today. Include referrals and offline marketing.',inputs:[
  ['sources','Marketing and lead sources','chips',['Word of mouth / referrals','Business or trade partners','Website / organic search','Google Business Profile / Maps','Google Ads','Facebook organic','Instagram organic','Meta paid ads','Email marketing','Directories / marketplaces','Events, signs or print','Direct outreach','Repeat customers','Other / not sure']],
- ['toolsUsed','Tools your team uses','chips',['CRM / lead tracking','Spreadsheet / manual list','Estimating software','Scheduling / calendar','Business phone system','Shared inbox','Email campaign software','Website forms','Other / not sure']] ]},
+ ['toolsUsed','Tools your team uses','chips',['CRM / lead tracking','Spreadsheet / manual list',quickBooksConstruction,'Estimating software','Scheduling / calendar','Business phone system','Shared inbox','Email campaign software','Website forms','Other / not sure']] ]},
  {title:'What happens after someone reaches out?',desc:'Tell us how requests reach the team, who responds and how you follow up.',inputs:[
  ['intake','Where do inquiries land?','chips',['Main phone','Office email','Website form','Social messages','Google or Meta lead forms','In person / partner introduction','Other / not sure']],
  ['leadOwner','Who answers or assigns new inquiries?','text','Role or team name'],['reply','Typical time to a first human reply','select',['Within an hour','Same business day','Next business day','Two or more days','Varies / not tracked']],
@@ -128,7 +129,9 @@ function field(q){
  const [key,label,kind,options,required]=q;let node,controls;
  if(kind==='chips'){
   node=el('fieldset',{className:'full'});node.append(el('legend',{textContent:label}));const group=el('div',{className:'picks'});controls=options.map((name,i)=>{
-   const lab=el('label',{className:'pill'});const input=el('input',{type:'checkbox',value:name,id:key+'-'+i,name:key});lab.append(input,el('span',{textContent:name}));group.append(lab);return input;
+   const lab=el('label',{className:'pill'});const input=el('input',{type:'checkbox',value:name,id:key+'-'+i,name:key});
+   input.defaultChecked=Boolean(profile&&key==='toolsUsed'&&name===quickBooksConstruction);
+   lab.append(input,el('span',{textContent:name}));group.append(lab);return input;
   });node.append(group);
  }else{
   node=el('label',{className:'field'+(kind==='area'?' full':'')});node.append(el('span',{textContent:label+(required?' *':'')}));
@@ -247,7 +250,9 @@ function proposedStages(){
   ['New outreach and referral sources','AMBER Lead Generation checks project and budget fit, then builds eligible lists for email, local partnerships and direct introductions. '+projectCriteria()],
   ['One lead funnel','Route inquiries, calls, forms, referrals and outreach replies to one queue. Match duplicates and keep each lead’s source and email selection.'],
   ['Qualification and next action','Check scope, budget, location and timing. Assign high-fit leads for human follow-up. '+(priorities.join(' · ')||'Confirm the team’s weekly follow-up capacity.')],
-  ['Consultation, quote and signed work','Track consultations, estimates and wins by source. Use the results to increase outreach where qualified leads turn into jobs.']
+  ['Consultation, quote and signed work',val('toolsUsed').includes(quickBooksConstruction)
+   ? 'Hand off qualified opportunities to the existing construction software for estimating and job setup. Keep the existing QuickBooks connection for accounting and track signed work by lead source.'
+   : 'Track consultations, estimates and wins by source. Use the results to increase outreach where qualified leads turn into jobs.']
  ];
 }
 function renderDiagram(id,stages){
@@ -358,7 +363,7 @@ by('download').addEventListener('click',()=>{
 });
 by('clear').addEventListener('click',()=>{
  if(!window.confirm('Clear all answers on this page and remove any draft saved on this device?'))return;
- form.reset();fields.forEach(f=>f.controls.forEach(c=>{if(c.type==='checkbox')c.checked=false;else c.value='';}));
+ form.reset();fields.forEach(f=>f.controls.forEach(c=>{if(c.type==='checkbox')c.checked=c.defaultChecked;else c.value='';}));
  by('remember').checked=false;
  const removed=save();
  if(profile)by('company').value=profile.company;
